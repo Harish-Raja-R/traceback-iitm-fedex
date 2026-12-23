@@ -8,6 +8,12 @@ def report(r, name="custom", cases=None):
         r=r, name=name, cases=cases or [summary(name, r)], fingerprint=digest(r)
     )
     template = Path(__file__).with_name("dashboard.html").read_text()
+    web = Path(__file__).parent / "web"
+    template = template.replace(
+        "</style>", (web / "jump.css").read_text() + "</style>"
+    ).replace(
+        "</html>", "<script>" + (web / "jump.js").read_text() + "</script></html>"
+    )
     return template.replace("__PAYLOAD__", json.dumps(data).replace("<", r"\u003c"))
 
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case library · Traceback</title><link rel="stylesheet" href="web/site.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case library · Traceback</title><link rel="stylesheet" href="web/site.css"><link rel="stylesheet" href="web/jump.css"></head>
 <body data-page="incidents"><header id="header"></header>
 <main class="wrap content"><div class="eyebrow">Case library / Synthetic snapshots</div>
 <h1>Same signal, different failures.</h1>
@@ -17,7 +17,7 @@ function card(key){
  <h3 style="margin:16px 0">${escapeText(title(c))}</h3><p class="muted">${escapeText(c.path.join(' → ')||'No verified causal path')}</p>
  <div class="rule"></div><div class="code">${c.affected.length} services over SLA</div>
  <p class="muted" style="margin:7px 0 18px">${escapeText(c.affected.join(', ')||'None observed')}</p>
- <div class="actions"><a class="cta" href="reports/${key}.html">Inspect ↗</a><a style="color:#534ac2" href="lab.html?case=${key}">Test evidence →</a></div></div>`
+ <div class="actions"><a class="cta" href="reports/${key}.html">Inspect ↗</a><a href="replay.html?case=${key}">Replay</a><a style="color:#534ac2" href="lab.html?case=${key}">Test evidence →</a></div></div>`
 }
 function compare(){
  const x=snapshots[$('left').value],y=snapshots[$('right').value];
@@ -32,4 +32,4 @@ function list(){
 }
 $('left').innerHTML=$('right').innerHTML=options();$('right').selectedIndex=1;
 $('left').onchange=$('right').onchange=compare;$('search').oninput=$('status').onchange=list;compare();list()
-</script></body></html>
+</script><script src="web/jump.js"></script></body></html>

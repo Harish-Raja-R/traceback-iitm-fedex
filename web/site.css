@@ -42,3 +42,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f8;color:#203557
 .answer:has(input:checked){border-color:#69f2ce;background:#69f2ce12}.answer input{accent-color:#69f2ce}
 button:disabled{cursor:default;opacity:.65}.home .hero h1{letter-spacing:-.048em}
 @media(max-width:760px){nav{font-size:12px;gap:12px;overflow:auto;white-space:nowrap}nav a:last-child{display:none}}
+header .wrap nav{margin:auto}
+@media(max-width:960px){header .wrap{gap:8px}header nav{gap:13px}header nav a:last-child{display:none}}
+@media(max-width:760px){header .wrap nav{gap:15px;justify-content:flex-start}header .brand{margin-right:auto;font-size:19px;gap:6px}#motion,header .jump-launch{padding:6px 9px;font-size:11px}header .logo{width:24px}}

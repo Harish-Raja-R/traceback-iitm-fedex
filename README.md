@@ -1,12 +1,12 @@
 # Traceback
-**Start with [the project ZIP](https://github.com/Harish-Raja-R/traceback-iitm-fedex/archive/refs/heads/main.zip). Extract it and open index.html in a browser.** The animated introduction, case library, evidence lab, challenge and investigation dashboards work offline. GitHub's source viewer cannot run the HTML.
+**Start with [the project ZIP](https://github.com/Harish-Raja-R/traceback-iitm-fedex/archive/refs/heads/main.zip). Extract it and open index.html in a browser.** The animated introduction, incident replay, case library, evidence lab, challenge and investigation dashboards work offline. GitHub's source viewer cannot run the HTML.
 
 ![Traceback landing page](Landing.png)
 
 ## A 90-second demonstration
 
 1. Open **index.html** and start with the 47-minute dispatch lag. The intro plays once per browser session, with Skip, Escape and reduced-motion support.
-2. In **Case library**, compare INC-101 with INC-102. The signal is identical. Only the second incident affects the carrier and audit branch.
+2. Open **Replay**. Move to 09:40 UTC and select audit. INC-101 still has fresh scans. Click **Compare INC-102** to hold the timestamp fixed. The carrier fails and both branches stall. Select the audit node to see the supporting record IDs.
 3. In **Evidence lab**, select INC-101. Uncheck the theme change. The diagnosis holds. Uncheck the fields change. Confidence falls and the proposal is withheld. Uncheck the failed job log. The mechanism is unresolved. Download the comparison to inspect both outcomes.
 4. In **Challenge**, ask a reviewer to find the fewest log and change records needed to reproduce a supported diagnosis. The scoring compares all available subsets, holding the execution history, metrics and topology fixed.
 5. Open **Workspace** and follow the failure path. Check a source record and download a review receipt. The advisory workflow stops here.
@@ -14,6 +14,18 @@
 The new pages are a static multi-page application. The lab and challenge replay 53 precomputed deterministic investigations. Browser interaction never sends data to a model or modifies a snapshot. The local model-assisted reports are separate and may use a different query order. To regenerate the experiment matrix and refresh the standalone reports, run `python3 build_site.py` after generating the full batch. To run optional site tests with Playwright and Chrome, use `node tests/site.cjs`.
 
 ![Traceback workspace](Preview.png)
+
+## Inspect a new investigation
+
+![Dependency replay](Replay.png)
+
+Use **Find** or **Cmd/Ctrl + K** to jump to another case or tool. Arrow keys move the selection. Enter opens it and Escape closes search. The evidence lab saves the chosen case and withheld records in the URL fragment. A local file link works only on machines with the same extracted path.
+
+Run `python3 run.py /path/to/snapshot`, open replay.html and choose **Import report** for reports/custom.json. The map uses only run and metric records from that report. It accepts JSON up to 2 MB, 60 services in an acyclic graph, 12,000 rows and one UTC day of integer-minute samples. Inputs stay in browser memory. This view cannot generate a new diagnosis from raw data. The Python investigator performs that work.
+
+Bundled replay uses additional synthetic telemetry from the original snapshots. Each timestamp displays only exact samples. An unknown run state means no matching execution at that instant, even if lag data exists. The graph describes dependencies. It does not prove causation. The timing controls step through samples at a fixed playback speed.
+
+See [the design plan](UX_PLAN.md) for the audit and reference patterns. Run `node tests/replay.cjs` with Playwright and Chrome to check imports, comparison, lab restoration, keyboard navigation and layout. The original recorded walkthrough predates the time scrubber.
 
 ## Explore a failure
 
@@ -24,7 +36,7 @@ Views load on demand and preserve local searches and unsaved review notes while 
 ## IITM–FedEx submission
 
 - [Source code](agent.py) and [report generator](run.py)
-- [Design document](Design.pdf), [presentation](Presentation.pdf) and [demo video](Demo.webm)
+- [Design document](Design.pdf), [interactive PowerPoint](Traceback-Project.pptx), [slide PDF](Traceback-Project.pdf) and [demo video](Demo.webm)
 - [Approval packages](approval-packages/) and [investigation reasoning traces](reasoning-traces/) for all ten incidents
 - [Usage declaration](USAGE.md), [sample inputs](bundles/) and [full reports](reports/)
 

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence lab · Traceback</title><link rel="stylesheet" href="web/site.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence lab · Traceback</title><link rel="stylesheet" href="web/site.css"><link rel="stylesheet" href="web/jump.css"></head>
 <body data-page="lab"><header id="header"></header>
 <main class="wrap content">
 <div class="eyebrow">Experiment / Evidence sensitivity</div>
 <h1>What changes the verdict?</h1>
-<p class="lead">Hide one record at a time. Start with the dashboard theme change, then remove the producer change or the failure log. Watch which claims survive.</p>
+<p id="guide" class="lead">Hide one record at a time. Start with the dashboard theme change, then remove the producer change or the failure log. Watch which claims survive.</p>
 <div class="row"><div class="flex"><select id="case" aria-label="Select incident"></select><button id="reset" class="outline">Restore all</button></div><a class="cta" id="full">Open original report ↗</a></div>
 <div class="lab">
 <section class="box"><div class="row"><h2>Available evidence</h2><span id="counter" class="tag"></span></div><p style="margin:12px 0" class="muted">Checked records are visible to the investigator.</p><div id="inputs"></div></section>
@@ -18,10 +18,12 @@ const params=new URLSearchParams(location.search);
 $('case').innerHTML=options();
 if(keys.includes(params.get('case')))$('case').value=params.get('case');
 let experiment;
-function load(){
+function load(saved=0){
  const key=$('case').value,c=snapshots[key];
  $('full').href='reports/'+key+'.html';
  $('inputs').innerHTML=Object.entries(c.records).map(([id,v])=>`<div class="evidence"><label><input type="checkbox" checked><span><span class="code">${escapeText(id)} · ${escapeText(v.entity)}</span><br><strong>${escapeText(v.error||v.key||'Observation')}</strong></span></label><details><summary>Inspect record</summary><pre>${escapeText(JSON.stringify(v,null,2))}</pre></details></div>`).join('')||'<p>No logs or changes were retrieved for this case.</p>';
+ $('guide').textContent=key==='101'?'Hide the theme change, then the producer change or the failure log. Which claims survive?':Object.keys(c.records).length?'Hide a record and compare the diagnosis and review status with the original investigation.':'This case has no selectable records. Compare the baseline or choose another case.';
+ Array.from(document.querySelectorAll('#inputs input')).forEach((el,i)=>el.checked=!(saved&(1<<i)));
  update()
 }
 function update(){
@@ -29,6 +31,8 @@ function update(){
  const controls=Array.from(document.querySelectorAll('#inputs input'));
  const mask=controls.reduce((m,el,i)=>el.checked?m:m|(1<<i),0);
  const variant=c.results[mask];
+ const fragment='#case='+key+'&mask='+mask;
+ if(location.hash!==fragment)location.replace(fragment);
  $('counter').textContent=(controls.length-variant.withheld.length)+' / '+controls.length+' visible';
  const change=mask===0?'Baseline · all available records':variant.cause!==base.cause?'Diagnosis changed':variant.confidence!==base.confidence?'Confidence changed':variant.state!==base.state?'Review status changed':'Verdict unchanged';
  experiment={incident:key,planner:'symbolic',baseline:base,variant};
@@ -42,5 +46,11 @@ function update(){
  <div class="row" style="margin-top:22px"><small>${variant.steps} read queries</small><button id="save" class="outline">Save comparison ↓</button></div></div>`;
  $('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(experiment,null,2)],{type:'application/json'}));link.download='experiment-'+key+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)};
 }
-$('inputs').onchange=update;$('case').onchange=load;$('reset').onclick=load;load()
-</script></body></html>
+$('inputs').onchange=update;$('case').onchange=()=>load();$('reset').onclick=()=>load();
+function restore(){
+ const hash=new URLSearchParams(location.hash.slice(1));
+ if(keys.includes(hash.get('case')))$('case').value=hash.get('case');
+ const mask=Number(hash.get('mask'));load(Number.isInteger(mask)&&mask>=0&&mask<snapshots[$('case').value].results.length?mask:0)
+}
+restore()
+</script><script src="web/jump.js"></script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Incident replay · Traceback</title><link rel="stylesheet" href="web/site.css"><link rel="stylesheet" href="web/replay.css"><link rel="stylesheet" href="web/jump.css"></head>
+<body data-page="replay"><header id="header"></header>
+<main class="wrap">
+<div class="row"><div><div class="eyebrow">Pipeline history / Read only</div><h1>Incident replay</h1></div>
+<div class="actions"><select id="incident" aria-label="Incident"></select><button class="outline" id="compare">Compare</button><button class="outline" id="upload">Import report ↑</button><input hidden type="file" accept=".json" id="file"></div></div>
+<p id="error" role="alert"></p>
+<div class="board">
+<div class="row"><div><div class="code" id="origin"></div><h2 id="sample"></h2></div><div class="flex" id="counts"></div></div>
+<div id="network"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></div>
+<div class="playbar"><div class="flex"><button id="prev" aria-label="Previous sample">‹</button><button id="play">▶ Play</button><button id="next" aria-label="Next sample">›</button></div>
+<div class="track"><input type="range" aria-label="Sample time" id="scrub" min="0" step="1"><div id="ticks"></div></div></div>
+</div>
+<div id="contrast" role="status" hidden></div><div class="info"><section class="box"><div class="row"><h2 id="entity"></h2><span id="state" class="tag"></span></div><p class="muted" id="parents"></p><div id="readings"></div></section>
+<section class="box"><div class="eyebrow">Evidence coverage</div><p id="coverage"></p><div id="routes" class="actions"></div><details><summary>How do I test a new incident?</summary><p>Run <code>python3 run.py /path/to/snapshot</code> in the project folder. Import <code>reports/custom.json</code> here. Only retrieved run states and freshness readings appear. The file stays in this tab.</p></details></section></div>
+</main><footer id="footer" class="wrap"></footer>
+<script src="web/snapshots.js"></script><script src="web/site.js"></script><script src="web/history.js"></script><script src="web/replay.js"></script><script src="web/jump.js"></script></body></html>

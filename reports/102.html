@@ -53,6 +53,7 @@ body.quiet *,body.quiet *:before,body.quiet *:after{animation:none!important;tra
 #panel{position:relative}
 .view[hidden]{display:block;visibility:hidden;position:absolute;inset:0 0 auto;pointer-events:none;overflow:clip;height:0;content-visibility:hidden}
 @media(max-width:480px){.row .label{font-size:10px}.pill{font-size:11px}.telemetry{min-height:180px}}
+@media(max-width:480px){.tools button{padding:7px!important;font-size:10px}.brand{font-size:16px}.brand svg{width:18px}header{padding:0 8px}.tools{gap:3px}}.jump-launch{background:#252e4a;color:#eeeefe;border:1px solid #46506d;border-radius:18px;padding:7px 14px;font-size:12px}.jump{background:white;color:#16223c;border:0;border-radius:16px;width:min(94vw,520px);padding:20px;box-shadow:0 24px 90px #08102966}.jump::backdrop{background:#0c142a99}.jump input{display:block;width:100%;margin:18px 0 12px;padding:12px;border:1px solid #b7bfd4;border-radius:9px;font-size:16px}.jump .results{max-height:48vh;overflow:auto;padding:5px}.jump .results button{display:block;text-align:left;width:100%;font-size:14px;background:none;padding:10px;border:none;border-radius:7px}.jump .results button:hover,.jump .results button:focus{background:#edeaff;color:#4631b2;transform:none}.jump .row button{font-size:12px;color:#46506d;padding:5px 9px}
 </style>
 <header><a href="../index.html" class="brand" aria-label="Traceback home" style="color:white;text-decoration:none"><svg viewBox="0 0 32 32" fill="none" stroke="#69e3c4" stroke-width="3.6" stroke-linecap="round"><path d="M4 8h14l9 8-9 8H4M5 16h11"/></svg>Traceback<span>Incident workspace</span></a><div class="tools"><i></i><span>Read-only snapshot</span><button id="motion" aria-label="Toggle motion"></button><button id="export">Export JSON ↓</button></div></header>
 <div class="shell"><aside><div style="display:flex;gap:16px;margin:0 8px 24px"><a href="../incidents.html" style="color:#dedaff">Case library</a><a href="../lab.html" style="color:#75efd3">Evidence lab</a></div><div class="row"><h2>Investigations</h2><span id="count" class="pill"></span></div><input id="search" placeholder="Find a case…" aria-label="Find a case"><div id="cases"></div></aside>
@@ -147,7 +148,7 @@ function overview(){
 const title=d?.cause||({'false alarm':'Observed lag stayed within target',unknown:'Signal cannot be verified',recovered:'Freshness has recovered'}[r.status]||'Root cause unresolved');
 return `<div class="grid"><section class="diagnosis"><div class="row"><div class="label">Root cause</div>${badge(r.confidence+' confidence',r.confidence==='high'?'green':'')}</div><h2>${E(title)}</h2><p>${E(r.confidence_basis)}</p><div class="citations">${refs(d?.refs||[])}</div>${[...r.gaps,...r.flags].map(g=>'<div class="warning">'+E(g)+'</div>').join('')}</section>
 <section class="telemetry"><div class="row"><div class="label">Observed lag</div><small>Minutes · UTC</small></div><div class="row"><div class="large"><strong id="lag">${r.status==='unknown'?'—':samples.at(-1)?.age??'—'}</strong> <span>min</span></div><span class="stamp" id="when">${time(s.minute)} UTC</span></div>${r.status==='unknown'?'Resolve missing or conflicting samples before plotting.':plot()}</section></div>
-<section><div class="row"><h2>Failure path</h2>${r.chain.length?'<button class="play" id="play">'+icon('Play')+' Replay path</button>':''}</div><div class="flow ${r.chain.length>3?'long':''}">${r.chain.map((n,i)=>'<button class="stage '+E(n.state)+'" data-ref="'+E(n.ref)+'"><span class="stageIcon">'+icon(n.state==='failed'?'Alert':i===r.chain.length-1?'Overview':'Layer')+'</span><span>'+E(n.entity)+'<small>'+E(n.state)+' · '+time(ev[n.ref].record.minute)+'</small></span></button>').join('')||'No verified causal path.'}</div><div id="playback" aria-live="polite" class="playback">${r.chain.length?'Select a step to inspect its source record.':'See the investigation trace for the available evidence.'}</div></section>
+<section><div class="row"><h2>Failure path</h2>${name!=='custom'?'<a class="ref" href="../replay.html?case='+name+'">View full map ↗</a>':''}${r.chain.length?'<button class="play" id="play">'+icon('Play')+' Replay path</button>':''}</div><div class="flow ${r.chain.length>3?'long':''}">${r.chain.map((n,i)=>'<button class="stage '+E(n.state)+'" data-ref="'+E(n.ref)+'"><span class="stageIcon">'+icon(n.state==='failed'?'Alert':i===r.chain.length-1?'Overview':'Layer')+'</span><span>'+E(n.entity)+'<small>'+E(n.state)+' · '+time(ev[n.ref].record.minute)+'</small></span></button>').join('')||'No verified causal path.'}</div><div id="playback" aria-live="polite" class="playback">${r.chain.length?'Select a step to inspect its source record.':'See the investigation trace for the available evidence.'}</div></section>
 <div class="grid"><section><div class="row"><h2>Service impact</h2>${badge(affected+' breached')}</div>${Object.entries(r.impact).map(([n,v])=>line(n,v.length?v.length+' samples over SLA':r.coverage[n]?'No observed breach':'No telemetry',v)).join('')}</section>
 <section><div class="row"><h2>Decision</h2>${badge(a.state)}</div><p class="line">${E(a.recommendation?.change||'No corrective action is available for this investigation.')}</p><p class="line">${u.tools} read queries · ${u.calls} model calls · ${u.seconds.toFixed(3)} s</p><button class="primary" data-tab="Review">Open review →</button></section></div>`
 }
@@ -204,4 +205,44 @@ if(tab)show(tab);
 if(ref)inspect(ref)
 if(action){download({fingerprint,decision:action,comment:$('comment').value,time:new Date().toISOString(),executed:false},'review-'+name+'.json');$('receipt').textContent=action+' receipt generated. No changes applied.'}}
 show('Overview')
+</script><script>(()=>{
+ const report=!!document.querySelector('.shell');
+ const path=report?'../':'';
+ const routes=[['Home','index.html'],['Case library','incidents.html'],['Incident replay','replay.html'],['Evidence lab','lab.html'],['Challenge','challenge.html']];
+ const items=routes.map(([label,url])=>[label,path+url]);
+ if(report){
+  for(const btn of document.querySelectorAll('#nav button'))items.push(['View '+btn.textContent,()=>btn.click()]);
+  if(/^\d+$/.test(name))items.unshift(['Replay INC-'+name,'../replay.html?case='+name],['Test evidence for INC-'+name,'../lab.html?case='+name]);
+  for(const c of cases)items.push(['INC-'+c.name+' '+c.title,c.name+'.html'])
+ }else for(const k of keys)items.push(['INC-'+k+' '+title(snapshots[k]),'reports/'+k+'.html']);
+ const dialog=document.createElement('dialog');
+ dialog.className='jump';dialog.setAttribute('aria-label','Quick navigation');
+ dialog.innerHTML='<div class="row"><strong>Jump to</strong><button type="button" aria-label="Close search">Esc</button></div><input type="search" placeholder="Find a page or case…" aria-label="Find a page or case"><div class="results"></div>';
+ document.body.append(dialog);
+ const input=dialog.querySelector('input'),results=dialog.lastChild;
+ const launch=document.createElement('button');launch.className='jump-launch';launch.textContent='Find';launch.title='Search pages and cases (Ctrl or Cmd + K)';launch.setAttribute('aria-keyshortcuts','Control+k Meta+k');
+ const anchor=document.querySelector('#motion');anchor.before(launch);
+ function populate(){
+  results.replaceChildren();
+  for(const [label,target] of items){
+   if(!label.toLowerCase().includes(input.value.trim().toLowerCase()))continue;
+   const button=document.createElement('button');button.textContent=label;
+   button.onclick=()=>{dialog.close();if(typeof target==='function')target();else location.href=target};
+   results.append(button)
+  }
+  if(!results.children.length)results.textContent='No matching page or case.'
+ }
+ input.oninput=populate;
+ launch.onclick=()=>{input.value='';populate();dialog.showModal();input.focus()};
+ dialog.querySelector('button').onclick=()=>dialog.close();
+ document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+   e.preventDefault();if(dialog.open)dialog.close();else if(!document.querySelector('dialog[open], #intro:not([hidden])'))launch.click()
+  }
+  if(!dialog.open)return;
+  const list=[input,...results.children],i=list.indexOf(document.activeElement);
+  if(e.key==='Enter'&&i===0){e.preventDefault();results.firstElementChild?.click()}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();list[(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus()}
+ })
+})();
 </script></html>

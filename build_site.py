@@ -56,6 +56,35 @@ def assets(batch):
     )
 
 
+def history_assets(batch):
+    # Only project fixtures contribute supplementary replay context.
+    data = {}
+    for key, r in batch.items():
+        folder = Path("bundles") / key
+        rows = []
+        for source, fields in [("runs", ["state"]), ("metrics", ["age", "limit"])]:
+            f = folder / (source + ".json")
+            if f.is_symlink() or folder.is_symlink():
+                raise ValueError("Unsafe fixture path")
+            for i, row in enumerate(json.loads(f.read_text())):
+                if (
+                    row["minute"] <= r["signal"]["minute"]
+                    and row["entity"] in r["dependencies"]
+                ):
+                    rows.append(
+                        dict(
+                            ref=f"{source}:{i}",
+                            **{k: row[k] for k in ["entity", "minute", *fields]},
+                        )
+                    )
+        data[key] = dict(graph=r["dependencies"], records=rows)
+    return (
+        "const histories = "
+        + json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
+        + ";\n"
+    )
+
+
 if __name__ == "__main__":
     batch = {
         f.stem: json.loads(f.read_text())
@@ -66,4 +95,5 @@ if __name__ == "__main__":
     for n, r in batch.items():
         write("reports", n + ".html", report(r, n, menu))
     write("web", "snapshots.js", assets(batch))
+    write("web", "history.js", history_assets(batch))
     print("Refreshed reports and offline experiments")

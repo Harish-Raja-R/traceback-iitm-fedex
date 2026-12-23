@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Traceback — Incident intelligence</title><link rel="stylesheet" href="web/site.css"></head>
+<body class="home" data-page="index">
+<div id="intro" hidden role="dialog" aria-label="Traceback introduction"><div class="lockup"><div id="mark"></div><strong>Traceback</strong><div class="code">Incident intelligence</div><div class="rail"></div></div><button id="skip">Skip intro &nbsp; ↗</button></div>
+<div id="page">
+<header id="header"></header>
+<main class="wrap">
+<div class="hero">
+<article><div class="eyebrow"><i class="dot"></i> Read-only incident intelligence</div>
+<h1>Trace the fault.<br><em>Prove the cause.</em></h1>
+<p class="lead">Dispatch is 47 minutes behind. Follow the failure upstream, inspect the records and see what happens when evidence disappears.</p>
+<div class="actions"><a class="cta" href="reports/101.html">Investigate <span>→</span></a><a class="cta secondary" href="lab.html">Try the evidence lab <span>↗</span></a></div>
+</article>
+<div class="scene">
+<svg viewBox="0 0 600 496" role="img" aria-label="Three layers of a shipment data pipeline. A missing field at normalization blocks the ETA and dispatch updates.">
+<defs>
+<pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0 64 16 32 32Z" stroke="#919aff" opacity=".17" stroke-width=".8" fill="none"/></pattern>
+<radialGradient id="fade"><stop offset=".3" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="field"><rect width="600" height="496" fill="url(#fade)"/></mask>
+<linearGradient id="top" x2=".7" y2="1"><stop stop-color="#c3bfff"/><stop offset="1" stop-color="#7060ec"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#373487"/><stop offset="1" stop-color="#7861f0"/></linearGradient>
+<linearGradient id="plate"><stop stop-color="#3b4381" stop-opacity=".64"/><stop offset="1" stop-color="#191e44"/></linearGradient>
+<g id="platform"><path d="M136 305v15l164 82 164-82v-15" fill="#191d45" stroke="#7778db"/><path d="M136 305l164-82 164 82-164 82Z" fill="url(#plate)" stroke="#a59aff" stroke-width="1.4"/><path d="M174 305l126-63 126 63-126 63Z" fill="none" stroke="#a59aff" opacity=".48" stroke-dasharray="3 5"/><path d="M149 320l33 16M421 334l30-15" stroke="#8af4da" stroke-width="3"/></g>
+</defs>
+<rect width="600" height="496" fill="url(#grid)" mask="url(#field)"/>
+<g fill="none" stroke="#7877e2" stroke-width="2"><path d="M20 244l114 57m326 0 99-50M300 399v55"/><path class="signal" stroke="#78f4d4" d="M20 244l114 57m326 0 99-50M300 399v55"/></g>
+<use href="#platform" y="26"/><use href="#platform" y="-19"/>
+<path d="M136 286v-45m328 45v-45m-164 83v49" stroke="#8183da" stroke-dasharray="3 5" fill="none"/>
+<use href="#platform" y="-64"/>
+<g class="cube">
+<path d="M202 137 300 88 398 137 300 186Z" fill="url(#top)" stroke="#c7c6ff"/>
+<path d="M202 137 300 186V290L202 241Z" fill="url(#side)" stroke="#9388fe"/>
+<path d="M300 186 398 137V241L300 290Z" fill="#35318b" stroke="#9388fe"/>
+<path d="M240 118 338 167 359 156 261 107Z" fill="#dad9ff" opacity=".88"/><path d="M338 167v36l10-10 11 1v-38Z" fill="#9e97ff"/>
+<g transform="matrix(1 .5 0 1 219 174)"><rect width="57" height="41" rx="3" fill="#e5e7ff"/><path d="M7 8h22M7 14h35" stroke="#383780" stroke-width="2"/><path d="M7 22v12m4-12v12m2-12v12m4-12v12m6-12v12m3-12v12m5-12v12m3-12v12m2-12v12m6-12v12m4-12v12m3-12v12" stroke="#191c48" stroke-width="1.7"/></g>
+<path d="M321 252v-23l-6 10m6-10 6 4m5 13v-23l-5 9m5-9 6 4" stroke="#ada9ff" stroke-width="2" fill="none"/>
+</g>
+<path class="sweep" d="M173 195 300 132 427 195 300 258Z" fill="#65f7cc" fill-opacity=".12" stroke="#88ffdf" stroke-width="1.5"/>
+<g fill="none" stroke="#9ba5d0"><path d="M211 145 143 110H46"/><path d="M397 209 460 177h102"/><path d="M176 343 102 382H28"/><path d="M366 366 434 401H566"/></g>
+<circle cx="211" cy="145" r="5" fill="#74ffd9"/><circle cx="397" cy="209" r="7" fill="#ff926c"/><circle class="beacon" cx="397" cy="209" r="11" stroke="#ff926c" fill="none"/><circle cx="176" cy="343" r="4" fill="#afa5ff"/><circle cx="366" cy="366" r="4" fill="#afa5ff"/>
+<text x="46" y="98">RAW SCANS</text><text x="561" y="165" text-anchor="end" style="fill:#ffac91">NORMALIZE</text><text x="29" y="404">ETA TABLE</text><text x="565" y="422" text-anchor="end">DISPATCH</text>
+</svg>
+</div></div>
+<section class="cases"><div class="row"><h2>One alert, four outcomes</h2><a class="more" href="incidents.html">All ten cases →</a></div>
+<div class="tiles">
+<a class="tile" href="reports/101.html"><span class="code"><i class="dot" style="--dot:#ff9373"></i>INC-101</span><span class="arrow">↗</span><h3>Contract mismatch</h3><p>A required field disappears.</p></a>
+<a class="tile" href="reports/102.html"><span class="code"><i class="dot" style="--dot:#ff9373"></i>INC-102</span><span class="arrow">↗</span><h3>Quota exhausted</h3><p>The carrier rejects requests.</p></a>
+<a class="tile" href="reports/103.html"><span class="code"><i class="dot" style="--dot:#eac273"></i>INC-103</span><span class="arrow">↗</span><h3>Missing evidence</h3><p>The agent withholds a fix.</p></a>
+<a class="tile" href="reports/104.html"><span class="code"><i class="dot"></i>INC-104</span><span class="arrow">↗</span><h3>False alarm</h3><p>The pipeline stayed healthy.</p></a>
+</div></section>
+<section class="row" style="padding:25px;margin-bottom:25px;border:1px solid #394263;border-radius:15px;background:linear-gradient(105deg,#22294b,#151b32)"><div><div class="eyebrow" style="margin-bottom:7px">On-call challenge</div><h2 style="font-size:24px">How few records do you need to prove it?</h2></div><a class="cta secondary" href="challenge.html">Take the challenge →</a></section>
+<div class="row" style="padding-bottom:20px;color:#aab9d7;font-size:13px"><span>Synthetic shipment platform · Offline demonstration</span><button id="replay">↻ Replay intro</button></div>
+</main><footer id="footer" class="wrap"></footer></div>
+<script src="web/snapshots.js"></script><script src="web/site.js"></script></body></html>

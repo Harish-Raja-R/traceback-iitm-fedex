@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On-call challenge · Traceback</title><link rel="stylesheet" href="web/site.css"></head>
+<body data-page="challenge"><header id="header"></header>
+<main class="wrap content">
+<div class="eyebrow">On-call challenge / Synthetic incident</div>
+<h1>How much proof is enough?</h1>
+<p class="lead">Dispatch reports 47 minutes of lag. Reveal the fewest records that support a recommendation, then choose the failure mechanism. You already have the run history and metrics.</p>
+<div class="row"><div class="flex"><select id="round" aria-label="Incident"></select><button id="reset" class="outline">Restart</button></div><a id="original" class="muted">Open full report ↗</a></div>
+<div class="lab">
+<section class="box"><div class="row"><h2>Choose a record</h2><span class="tag" id="score"></span></div><p id="hint" style="margin-top:14px" class="muted"></p><div id="picks"></div></section>
+<div class="box output"><div class="eyebrow">Your diagnosis</div><h2>What stopped the pipeline?</h2>
+<form id="guess">
+<p style="margin:18px 0">Choose a mechanism and lock in your evidence.</p>
+<div id="choices"></div>
+<button class="cta" style="margin-top:22px">Check my diagnosis →</button></form>
+<div id="feedback" aria-live="polite"></div>
+</div></div>
+<small>This exercise compares precomputed investigator runs. The minimum counts selectable log and change records only. The underlying evidence and investigator rules stay fixed.</small>
+</main><footer class="wrap" id="footer"></footer>
+<script src="web/snapshots.js"></script><script src="web/site.js"></script>
+<script>
+const eligible=keys.filter(k=>snapshots[k].results[0].state==='pending');
+$('round').innerHTML=eligible.map((key,i)=>'<option value="'+key+'">Round '+(i+1)+' · INC-'+key+'</option>').join('');
+let c,mask,records;
+function render(){
+ const v=c.results[mask];
+ $('score').textContent=(records.length-v.withheld.length)+' / '+records.length+' read';
+ $('picks').innerHTML=records.map(([key,value],i)=>({key,value,i})).sort((x,y)=>y.value.minute-x.value.minute).map(({key,value,i})=>{
+ const label=escapeText(value.entity)+' · '+(key.startsWith('logs:')?'Execution log':'Change record');
+ return '<div class="evidence"><div class="row"><strong>'+label+'</strong>'+(mask&(1<<i)?'<button class="outline" data-index="'+i+'">Reveal</button>':'<span class="tag high">Read</span>')+'</div>'+(mask&(1<<i)?'':'<pre class="reveal">'+escapeText(JSON.stringify(value,null,2))+'</pre>')+'</div>'
+ }).join('')
+}
+function start(){
+ const key=$('round').value;
+ c=snapshots[key];records=Object.entries(c.records);mask=c.results.length-1;
+ $('hint').textContent='First failed component · '+c.path[0];
+ $('original').href='reports/'+key+'.html';
+ $('choices').innerHTML=Object.entries({contract:'Data contract mismatch',access:'Permission denied',dependency:'API quota exhausted',configuration:'Configuration drift'}).map(([code,txt])=>'<label class="answer"><input type="radio" required name="answer" value="'+code+'">'+txt+'</label>').join('');
+ $('guess').hidden=false;$('feedback').innerHTML='';render()
+}
+$('picks').onclick=e=>{if(!e.target.hasAttribute('data-index'))return;mask&=~(1<<Number(e.target.dataset.index));render()};
+$('guess').onsubmit=e=>{
+ e.preventDefault();
+ const choice=new FormData(e.target).get('answer'),v=c.results[mask],baseline=c.results[0];
+ const qualifies=row=>row.cause===baseline.cause&&row.state===baseline.state&&row.confidence===baseline.confidence;
+ const best=c.results.filter(qualifies).sort((a,b)=>b.withheld.length-a.withheld.length)[0];
+ const optimal=records.filter(([key])=>!best.withheld.includes(key)).map(([key])=>key);
+ const count=records.length-v.withheld.length;
+ const outcome=choice!==c.domain?'Different mechanism':!qualifies(v)?'Correct mechanism, insufficient evidence':count===optimal.length?'Minimum evidence found':'Supported, with extra reads';
+ $('guess').hidden=true;
+ $('picks').querySelectorAll('button').forEach(b=>b.disabled=true);
+ $('feedback').innerHTML=`<div class="reveal"><div class="change">${outcome}</div><p style="margin-top:14px">Your reads: ${count} · Minimum: ${optimal.length}</p><div class="rule"></div><div class="code">With your selected records</div><p>${escapeText(title(v))}</p><p>${escapeText(v.state)} · ${v.confidence} confidence</p><div class="rule"></div><div class="code">Full investigation</div><p>${escapeText(baseline.cause)}</p><p style="margin:12px 0">${optimal.map(tag).join('')}</p><div class="actions"><button class="cta" id="next">Next round →</button><a href="lab.html?case=${$('round').value}">Test this result ↗</a></div></div>`;
+ $('next').onclick=()=>{$('round').selectedIndex=($('round').selectedIndex+1)%eligible.length;start()}
+};
+$('round').onchange=$('reset').onclick=start;start()
+</script></body></html>

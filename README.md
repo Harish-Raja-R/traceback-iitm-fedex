@@ -1,5 +1,17 @@
 # Traceback
-An offline incident investigator for exported platform snapshots. Open [case 101](reports/101.html) locally or run the commands below. HTML reports use local files, so download and extract the project before opening them. No API keys, cloud accounts or Python packages are required for the rule-based investigation.
+**Start with [the project ZIP](https://github.com/Harish-Raja-R/traceback-iitm-fedex/archive/refs/heads/main.zip). Extract it and open index.html in a browser.** The animated introduction, case library, evidence lab, challenge and investigation dashboards work offline. GitHub's source viewer cannot run the HTML.
+
+![Traceback landing page](Landing.png)
+
+## A 90-second demonstration
+
+1. Open **index.html** and start with the 47-minute dispatch lag. The intro plays once per browser session, with Skip, Escape and reduced-motion support.
+2. In **Case library**, compare INC-101 with INC-102. The signal is identical. Only the second incident affects the carrier and audit branch.
+3. In **Evidence lab**, select INC-101. Uncheck the theme change. The diagnosis holds. Uncheck the fields change. Confidence falls and the proposal is withheld. Uncheck the failed job log. The mechanism is unresolved. Download the comparison to inspect both outcomes.
+4. In **Challenge**, ask a reviewer to find the fewest log and change records needed to reproduce a supported diagnosis. The scoring compares all available subsets, holding the execution history, metrics and topology fixed.
+5. Open **Workspace** and follow the failure path. Check a source record and download a review receipt. The advisory workflow stops here.
+
+The new pages are a static multi-page application. The lab and challenge replay 53 precomputed deterministic investigations. Browser interaction never sends data to a model or modifies a snapshot. The local model-assisted reports are separate and may use a different query order. To regenerate the experiment matrix and refresh the standalone reports, run `python3 build_site.py` after generating the full batch. To run optional site tests with Playwright and Chrome, use `node tests/site.cjs`.
 
 ![Traceback workspace](Preview.png)
 
@@ -59,7 +71,7 @@ The default policy assumes the monitored target is critical and any sampled brea
 
 ## Verification and performance
 
-- Run `python3 -m unittest -v` for 13 regression tests, including duplicate logs, superseded policies, conflicting telemetry, malformed data, configuration drift, future records and recovery.
+- Run `python3 -m unittest -v` for 15 regression tests, including duplicate logs, superseded policies, conflicting telemetry, malformed data, configuration drift, future records and recovery.
 - Run `python3 benchmark.py` for the 200-consumer fan-out workload. See [measurements](USAGE.md).
 - Run `python3 run.py --model --publish-samples` to refresh all local reports, traces and approval packages together. This overwrites the included sample outputs. No network publication occurs.
 - Run `python3 verify.py` before packaging to check trace references, digests, report consistency and approval state. Run this on the matching exported batch, since ordinary demo runs only refresh reports.

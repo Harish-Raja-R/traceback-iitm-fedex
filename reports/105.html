@@ -54,8 +54,8 @@ body.quiet *,body.quiet *:before,body.quiet *:after{animation:none!important;tra
 .view[hidden]{display:block;visibility:hidden;position:absolute;inset:0 0 auto;pointer-events:none;overflow:clip;height:0;content-visibility:hidden}
 @media(max-width:480px){.row .label{font-size:10px}.pill{font-size:11px}.telemetry{min-height:180px}}
 </style>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#69e3c4" stroke-width="3.6" stroke-linecap="round"><path d="M4 8h14l9 8-9 8H4M5 16h11"/></svg>Traceback<span>Incident workspace</span></div><div class="tools"><i></i><span>Read-only snapshot</span><button id="motion" aria-label="Toggle motion"></button><button id="export">Export JSON ↓</button></div></header>
-<div class="shell"><aside><div class="row"><h2>Investigations</h2><span id="count" class="pill"></span></div><input id="search" placeholder="Find a case…" aria-label="Find a case"><div id="cases"></div></aside>
+<header><a href="../index.html" class="brand" aria-label="Traceback home" style="color:white;text-decoration:none"><svg viewBox="0 0 32 32" fill="none" stroke="#69e3c4" stroke-width="3.6" stroke-linecap="round"><path d="M4 8h14l9 8-9 8H4M5 16h11"/></svg>Traceback<span>Incident workspace</span></a><div class="tools"><i></i><span>Read-only snapshot</span><button id="motion" aria-label="Toggle motion"></button><button id="export">Export JSON ↓</button></div></header>
+<div class="shell"><aside><div style="display:flex;gap:16px;margin:0 8px 24px"><a href="../incidents.html" style="color:#dedaff">Case library</a><a href="../lab.html" style="color:#75efd3">Evidence lab</a></div><div class="row"><h2>Investigations</h2><span id="count" class="pill"></span></div><input id="search" placeholder="Find a case…" aria-label="Find a case"><div id="cases"></div></aside>
 <main><select id="mobile" aria-label="Change case"></select><div id="summary"></div><nav id="nav"></nav><div id="panel"></div></main></div>
 <dialog id="drawer"><div class="row"><h2 id="drawerTitle"></h2><button id="close">Close ×</button></div><pre id="record"></pre></dialog>
 <script>

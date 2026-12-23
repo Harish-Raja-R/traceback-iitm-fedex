@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case library · Traceback</title><link rel="stylesheet" href="web/site.css"></head>
+<body data-page="incidents"><header id="header"></header>
+<main class="wrap content"><div class="eyebrow">Case library / Synthetic snapshots</div>
+<h1>Same signal, different failures.</h1>
+<p class="lead">Compare two investigations side by side. Follow their paths upstream and see which downstream services missed their targets.</p>
+<div class="compare"><section class="box"><select id="left" aria-label="First case"></select><div id="a"></div></section><section class="box"><select id="right" aria-label="Second case"></select><div id="b"></div></section></div>
+<div class="box output" id="delta" aria-live="polite"></div>
+<div class="row" style="margin:38px 0 20px"><h2>All investigations</h2><div class="flex"><input type="search" id="search" placeholder="Search cases…" aria-label="Search cases"><select id="status" aria-label="Filter status"><option value="">All statuses</option><option>active</option><option>recovered</option><option>false alarm</option></select></div></div>
+<div id="list" class="list"></div>
+</main><footer id="footer" class="wrap"></footer>
+<script src="web/snapshots.js"></script><script src="web/site.js"></script>
+<script>
+function card(key){
+ const c=snapshots[key];
+ return `<div class="reveal"><div class="flex">${tag(c.status)}${tag(c.confidence+' confidence')}</div>
+ <h3 style="margin:16px 0">${escapeText(title(c))}</h3><p class="muted">${escapeText(c.path.join(' → ')||'No verified causal path')}</p>
+ <div class="rule"></div><div class="code">${c.affected.length} services over SLA</div>
+ <p class="muted" style="margin:7px 0 18px">${escapeText(c.affected.join(', ')||'None observed')}</p>
+ <div class="actions"><a class="cta" href="reports/${key}.html">Inspect ↗</a><a style="color:#534ac2" href="lab.html?case=${key}">Test evidence →</a></div></div>`
+}
+function compare(){
+ const x=snapshots[$('left').value],y=snapshots[$('right').value];
+ $('a').innerHTML=card($('left').value);$('b').innerHTML=card($('right').value);
+ const unique=(a,b)=>a.affected.filter(n=>!b.affected.includes(n)).join(', ')||'None';
+ $('delta').innerHTML='<div class="eyebrow">Observed impact by component ID</div><div class="row"><div><strong>Only in the first case</strong><p>'+escapeText(unique(x,y))+'</p></div><div><strong>Only in the second case</strong><p>'+escapeText(unique(y,x))+'</p></div><div><strong>In both cases</strong><p>'+escapeText(x.affected.filter(n=>y.affected.includes(n)).join(', ')||'None')+'</p></div></div>'
+}
+function list(){
+ $('list').innerHTML=keys.filter(k=>{const c=snapshots[k];return (!$('status').value||c.status===$('status').value)&&('inc-'+k+' '+title(c)+' '+c.domain+' '+c.affected.join(' ')).toLowerCase().includes($('search').value.trim().toLowerCase())}).map(k=>{
+ const c=snapshots[k];return `<a class="item" href="reports/${k}.html"><span class="code">INC-${k}</span><strong>${escapeText(title(c))}</strong><span>${tag(c.status)}</span><small>${c.confidence} confidence</small><span>↗</span></a>`
+ }).join('')||'<div class="box">No matching cases. Try another status or search term.</div>'
+}
+$('left').innerHTML=$('right').innerHTML=options();$('right').selectedIndex=1;
+$('left').onchange=$('right').onchange=compare;$('search').oninput=$('status').onchange=list;compare();list()
+</script></body></html>

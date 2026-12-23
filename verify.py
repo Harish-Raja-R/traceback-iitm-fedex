@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from agent import digest
 from run import report, summary
+from build_site import assets
 
 
 def verify():
@@ -34,6 +35,9 @@ def verify():
             assert (
                 r["status"] == "active" and not r["gaps"] and r["diagnosis"]["refs"]
             ), n
+    assert Path("web/snapshots.js").read_text() == assets(cases), (
+        "Regenerate with python3 build_site.py"
+    )
     print(len(cases), "consistent report sets")
 
 

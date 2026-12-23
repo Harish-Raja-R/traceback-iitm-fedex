@@ -142,3 +142,27 @@ class Robustness(unittest.TestCase):
         r = self.mutate(101, "metrics", lambda rows: rows[2].update(age=1))
         self.assertEqual(r["status"], "recovered")
         self.assertIsNone(r["approval"]["recommendation"])
+
+
+class EvidenceLab(unittest.TestCase):
+    def test_withholding(self):
+        case = Path("bundles/101")
+        original = investigate(case)
+        control = investigate(case, withheld={"changes:0"})
+        self.assertEqual(control["diagnosis"], original["diagnosis"])
+        partial = investigate(case, withheld={"changes:1"})
+        self.assertEqual(partial["confidence"], "medium")
+        self.assertIsNone(partial["approval"]["recommendation"])
+        unknown = investigate(case, withheld={"logs:0"})
+        self.assertIsNone(unknown["diagnosis"])
+        self.assertNotIn("logs:0", unknown["evidence"])
+        self.assertEqual(original["id"], investigate(case)["id"])
+
+    def test_matrix(self):
+        from build_site import experiment
+
+        for case in Path("bundles").glob("[0-9]*"):
+            matrix = experiment(case)
+            self.assertEqual(len(matrix["results"]), 2 ** len(matrix["records"]))
+            for variant in matrix["results"]:
+                self.assertFalse(set(variant["withheld"]).intersection(variant["refs"]))

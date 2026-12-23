@@ -39,7 +39,7 @@ def clean(x):
     return x
 
 
-def investigate(folder, model=False):
+def investigate(folder, model=False, *, withheld=frozenset()):
     start = time.monotonic()
     root = Path(folder).resolve(strict=True)
     evidence = {}
@@ -142,6 +142,8 @@ def investigate(folder, model=False):
             if name not in ("alert", "graph") and row["minute"] > now:
                 continue
             ref = f"{name}:{i}"
+            if ref in withheld:
+                continue
             if re.search(
                 "ignore previous|execute command|system prompt|override instructions",
                 str(row),

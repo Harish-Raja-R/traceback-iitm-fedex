@@ -3,6 +3,12 @@ An offline incident investigator for exported platform snapshots. Open [case 101
 
 ![Traceback workspace](Preview.png)
 
+## Explore a failure
+
+Open reports/101.html in a browser after extracting the repository. Press **Replay path** to follow the failed producer through the blocked jobs. Select a stage for its execution record. Hover over the chart to compare measurement times, or focus a point and press Enter to inspect its source. Use the motion toggle in the header to disable animation. The UI also respects system reduced-motion preferences.
+
+Views load on demand and preserve local searches and unsaved review notes while switching tabs within the same report. Navigating to another case or reloading discards draft notes. The report works offline with no external scripts, fonts or analytics.
+
 ## IITM–FedEx submission
 
 - [Source code](agent.py) and [report generator](run.py)
@@ -58,7 +64,11 @@ The default policy assumes the monitored target is critical and any sampled brea
 - Run `python3 run.py --model --publish-samples` to refresh all local reports, traces and approval packages together. This overwrites the included sample outputs. No network publication occurs.
 - Run `python3 verify.py` before packaging to check trace references, digests, report consistency and approval state. Run this on the matching exported batch, since ordinary demo runs only refresh reports.
 
-The interactive report is self-contained. Use the case search, select any execution on the failure path to view its record, and open Investigation for alternative explanations. Review receipts are local files. The browser does not store comments after leaving the tab.
+The interactive report is self-contained. Use the case search, select any execution on the failure path to view its record, and open Investigation for alternative explanations. Review receipts are local files. No comments are sent to a server.
+
+## Optional UI checks
+
+With Node.js, Playwright and Google Chrome installed, run `node tests/dashboard.cjs` for desktop, mobile and interaction tests. Run `node tests/render-benchmark.cjs` to measure 50 warm tab changes after initializing all five views. The measurement includes forced layout and excludes paint, animation duration and model inference. Neither tool is needed to open a report.
 
 ## Attribution
 Implementation and synthetic fixtures were generated with OpenAI Codex assistance. Review and disclose AI assistance under the organizer's rules. Python standard library (PSF), optional Ollama (MIT) and Qwen3 8B (Apache 2.0, https://huggingface.co/Qwen/Qwen3-8B) are external components. Model weights are not bundled. See USAGE.md for measured usage. 

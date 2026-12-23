@@ -12,14 +12,81 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.5vw,38px);letter-spacing:-1.3px;li
 @media(max-width:1050px){.shell{grid-template-columns:210px minmax(0,1fr)}.grid{grid-template-columns:1fr}nav{gap:15px}}
 @media(max-width:800px){.shell{display:block}aside,.brand span,.tools span,.tools i{display:none}header{padding:0 16px}#mobile{display:block;width:100%;margin-bottom:16px}main{padding:16px}section{padding:16px}.grid{gap:0}.tools{gap:5px}.brand{font-size:19px}.flow{flex-direction:column;align-items:stretch}.arrow{display:none}.tags{gap:4px}nav{margin:12px 0;gap:10px;flex-wrap:wrap;font-size:13px;justify-content:space-between}nav button{padding:8px 0}}
 @media print{aside,header,nav,#mobile,.tools{display:none}.shell{display:block}section{break-inside:avoid}}
+:root{--ease:cubic-bezier(.22,.8,.25,1)}
+body{background:#f2f4fa;color:#1b233b;--blue:#5144d8;--line:#e1e5ef;--muted:#5c6884}
+header{background:#141930;height:68px;padding:0 26px;border-bottom:1px solid #ffffff14}
+.brand svg{stroke:#a79dff}.brand span{color:#c7cfe5}
+.tools button{background:#ffffff0c;border-color:#ffffff26;display:flex;align-items:center;gap:7px}
+.tools button:hover{background:#ffffff24}.tools i{box-shadow:0 0 0 4px #49e1b51c}
+.shell{grid-template-columns:246px minmax(0,1fr);min-height:calc(100vh - 68px)}
+aside{background:#141930;color:#f0f3ff;border:0;padding:26px 14px}
+aside h2{font-size:16px}aside .row{padding:0 8px}aside .pill{background:#313751;color:#d5dcff}
+aside input{background:#202640;color:white;border-color:#323955;padding:10px 13px;margin:18px 0}aside input::placeholder{color:#acb5d1}
+.case{color:#e6eafa;margin:3px 0;padding:12px 14px}.case small{color:#b0bbd6;font-size:11px;letter-spacing:.3px}.case.on{color:white;background:#363469;border-color:#605ca5;box-shadow:inset 3px 0 #a49aff}.case.on small{color:#e4e2ff}.case:hover{background:#282f4d}.dot{width:6px;height:6px;background:#ff906c}.dot.recovered,.dot.false{background:#5ae2c2}
+main{padding-top:29px;max-width:1360px}h1{font-weight:720;letter-spacing:-1.5px}h1:first-letter{text-transform:uppercase}
+button,.case,.ref{transition:background .18s,color .18s,border-color .18s,transform .2s var(--ease),box-shadow .2s}
+button:active:not(:disabled){transform:scale(.96)}:focus-visible{outline:3px solid #837bfc;outline-offset:3px}
+nav{gap:26px;margin:18px 0 21px}nav button{display:flex;align-items:center;gap:7px;position:relative;border:0;padding:13px 1px}nav button.on{color:#5144d8}nav button:hover{background:none}nav button.on:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:currentColor;animation:draw .32s var(--ease);transform-origin:left}
+.ico{width:17px;height:17px;vertical-align:middle;flex:none}section{border-radius:17px;box-shadow:0 3px 9px #24316a05,0 1px 2px #14193405;padding:23px 25px}
+.diagnosis{position:relative;background:white;border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start}.diagnosis>.row{width:100%}.diagnosis h2{font-size:clamp(21px,1.8vw,29px);line-height:1.23;letter-spacing:-.85px;margin:20px 0 5px}.diagnosis p{max-width:52ch;line-height:1.65}.citations{margin-top:auto;padding-top:12px}.ref{color:#4a41bb;background:#f2f1ff;border-color:#dedafc}.ref:hover{color:white;background:#5144d8}.label{letter-spacing:1.4px}.pill{text-transform:capitalize}.green{color:#00664e;background:#dcf8eb}
+.telemetry{background:radial-gradient(ellipse at 90% 0,#433b89 0,transparent 65%),#1a2045;color:white;position:relative;overflow:hidden;border:0;display:flex;flex-direction:column}.telemetry .label,.telemetry small,.large span{color:#c9cef0}.large{font-size:39px;margin:6px 0 0;line-height:1.25;font-variant-numeric:tabular-nums}.chart{height:auto;margin:auto 0 0;overflow:visible}.chart text{fill:#c6cdeb;font-size:11px}.hit{cursor:crosshair}.curve{stroke-dasharray:1;stroke-dashoffset:0;animation:ink 1.15s var(--ease)}.marker{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .2s}.marker:hover,.marker:focus{transform:scale(1.55);outline:none;stroke:white}.chart .threshold{fill:#ffb8a1}.chart .value{fill:white;font-weight:600}.telemetry .row{gap:5px}.telemetry .stamp{background:#ffffff12;color:#eeeaff;font-size:12px;font-variant-numeric:tabular-nums;padding:5px 9px;border:1px solid #ffffff21;border-radius:8px}
+.flow{gap:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.stage{min-width:0;border-radius:12px;padding:15px;background:#f7f8fc;display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;position:relative}.stage+.stage{margin-left:42px}.stage+.stage:before{content:'';position:absolute;right:100%;width:42px;top:50%;height:2px;background:#cccfe4}.stage+.stage:after{content:'';position:absolute;right:calc(100% + 3px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#7368ec;opacity:0}.stage.current:after{animation:travel .85s ease-in-out}.stage small{font-weight:450}.stage:hover,.stage.current{border-color:#8476ff;box-shadow:0 0 0 3px #8277fa22;background:#f2f0ff;color:#4d41cd}.stage.current{transform:translateY(-3px)}.stageIcon{border-radius:11px;background:#e8eaf5;width:36px;height:36px;display:grid;place-items:center;flex:none}.failed .stageIcon{background:#ffe1d6}.stageIcon .ico{width:21px;height:21px}.stage.failed{background:#fff4ef}.play{color:var(--blue);background:#f1efff;border:0;display:flex;gap:6px;align-items:center;padding:8px 13px}.play:hover,.primary:hover{background:#3f34bd;color:white}.playback{font-size:13px;font-weight:500;color:var(--muted);margin-top:12px}
+dialog[open]{animation:enter .23s var(--ease);box-shadow:0 25px 90px #10133444}dialog::backdrop{background:#13173591}
+.view:not([hidden]) section{animation:enter .38s var(--ease) backwards}.view section:nth-child(2){animation-delay:45ms}.view>section:nth-child(2){animation-delay:80ms}.view .grid:last-child section{animation-delay:110ms}
+#summary{animation:enter .4s var(--ease)}.case{animation:enter .28s var(--ease) backwards;animation-delay:calc(var(--order)*24ms)}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+@keyframes ink{from{stroke-dashoffset:1}}
+@keyframes draw{from{transform:scaleX(.1)}}
+@keyframes travel{0%{transform:translateX(-32px);opacity:0}40%,80%{opacity:1}100%{opacity:0}}
+@media(min-width:1051px){.grid{grid-template-columns:1.14fr 1fr}.flow.long{grid-template-columns:repeat(3,1fr);grid-auto-flow:row;row-gap:14px}.long .stage:nth-child(4){margin-left:0}.long .stage:nth-child(4):before,.long .stage:nth-child(4):after{display:none}}
+@media(max-width:1050px){.shell{grid-template-columns:210px minmax(0,1fr)}nav{gap:16px}.chart{max-height:180px}.flow{display:flex;flex-direction:column;align-items:stretch;gap:12px}.stage+.stage{margin:0}.stage+.stage:before,.stage+.stage:after{display:none}}
+@media(max-width:800px){.shell{display:block}main{padding:16px}header{padding:0 14px}.tools button{font-size:11px;padding:8px}.tools button span{display:none}.brand{gap:6px}.brand svg{width:25px}nav{gap:8px;margin:10px 0 16px}nav .ico{display:none}section{padding:18px}.diagnosis h2{margin-top:14px}.large{font-size:33px}.telemetry{min-height:205px}.stage{padding:11px}.tools{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important}}
+body.quiet *,body.quiet *:before,body.quiet *:after{animation:none!important;transition:none!important;transform:none!important}
+
+.timeline{position:relative;padding:16px 0;grid-template-columns:80px 1fr;border:0}
+.timeline:before{content:'';position:absolute;left:68px;top:0;bottom:0;background:var(--line);width:2px}
+.timeline:after{content:'';position:absolute;left:64px;top:24px;width:10px;height:10px;border-radius:50%;background:#7065e5;box-shadow:0 0 0 4px #efedff}
+.timeline:hover:after{background:#06a98e}.timeline:hover{color:var(--blue)}
+.view .line,.timeline{content-visibility:auto;contain-intrinsic-size:auto 95px}
+.view .line[hidden]{display:none}
+#panel{position:relative}
+.view[hidden]{display:block;visibility:hidden;position:absolute;inset:0 0 auto;pointer-events:none;overflow:clip;height:0;content-visibility:hidden}
+@media(max-width:480px){.row .label{font-size:10px}.pill{font-size:11px}.telemetry{min-height:180px}}
 </style>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#69e3c4" stroke-width="3.6" stroke-linecap="round"><path d="M4 8h14l9 8-9 8H4M5 16h11"/></svg>Traceback<span>Incident workspace</span></div><div class="tools"><i></i><span>Read-only snapshot</span><button id="export">Export JSON ↓</button></div></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#69e3c4" stroke-width="3.6" stroke-linecap="round"><path d="M4 8h14l9 8-9 8H4M5 16h11"/></svg>Traceback<span>Incident workspace</span></div><div class="tools"><i></i><span>Read-only snapshot</span><button id="motion" aria-label="Toggle motion"></button><button id="export">Export JSON ↓</button></div></header>
 <div class="shell"><aside><div class="row"><h2>Investigations</h2><span id="count" class="pill"></span></div><input id="search" placeholder="Find a case…" aria-label="Find a case"><div id="cases"></div></aside>
 <main><select id="mobile" aria-label="Change case"></select><div id="summary"></div><nav id="nav"></nav><div id="panel"></div></main></div>
 <dialog id="drawer"><div class="row"><h2 id="drawerTitle"></h2><button id="close">Close ×</button></div><pre id="record"></pre></dialog>
 <script>
 const {r,cases,name,fingerprint}={"r": {"confidence_basis": "No unique, supported failure mechanism.", "coverage": {"dispatch": 3, "eta": 3, "normalize": 3}, "id": "a093daa7f930", "chain": [], "signal": {"entity": "dispatch", "minute": 600, "value": 47, "limit": 15}, "status": "active", "severity": "high", "diagnosis": null, "confidence": "low", "gaps": ["Need detailed failure logs and configuration for normalize"], "flags": [], "impact": {"dispatch": ["metrics:1", "metrics:2"], "eta": ["metrics:4", "metrics:5"], "normalize": ["metrics:7", "metrics:8"]}, "dependencies": {"dispatch": ["eta"], "eta": ["normalize"], "normalize": ["landing"], "landing": ["carrier"], "carrier": [], "audit": ["landing"]}, "hypotheses": [{"test": "landing failed", "result": "healthy at sampled run", "refs": ["runs:10"]}, {"test": "Change at dispatch", "result": "superseded or outside causal window or scope", "refs": ["changes:0", "runs:7"]}, {"test": "Contract violation", "result": "unconfirmed", "refs": ["logs:0"]}, {"test": "Quota exhaustion", "result": "unconfirmed", "refs": ["logs:0"]}, {"test": "Permission denial", "result": "unconfirmed", "refs": ["logs:0"]}, {"test": "Configuration drift", "result": "unconfirmed", "refs": ["logs:0"]}], "timeline": [{"minute": 553, "ref": "metrics:0"}, {"minute": 553, "ref": "runs:0"}, {"minute": 553, "ref": "runs:3"}, {"minute": 553, "ref": "runs:6"}, {"minute": 553, "ref": "runs:9"}, {"minute": 553, "ref": "metrics:3"}, {"minute": 553, "ref": "metrics:6"}, {"minute": 580, "ref": "metrics:1"}, {"minute": 580, "ref": "runs:1"}, {"minute": 580, "ref": "runs:4"}, {"minute": 580, "ref": "runs:7"}, {"minute": 580, "ref": "runs:10"}, {"minute": 580, "ref": "logs:0"}, {"minute": 580, "ref": "metrics:4"}, {"minute": 580, "ref": "metrics:7"}, {"minute": 590, "ref": "changes:0"}, {"minute": 600, "ref": "alert:0"}, {"minute": 600, "ref": "metrics:2"}, {"minute": 600, "ref": "runs:2"}, {"minute": 600, "ref": "runs:5"}, {"minute": 600, "ref": "runs:8"}, {"minute": 600, "ref": "runs:11"}, {"minute": 600, "ref": "metrics:5"}, {"minute": 600, "ref": "metrics:8"}], "trace": [{"tool": "alert", "filters": {}, "why": "Read the initial signal", "refs": ["alert:0"]}, {"tool": "graph", "filters": {}, "why": "Identify producers and exposed consumers", "refs": ["graph:0"]}, {"tool": "metrics", "filters": {"entity": "dispatch"}, "why": "Check observed SLA history", "refs": ["metrics:0", "metrics:1", "metrics:2"]}, {"tool": "runs", "filters": {"entity": "dispatch"}, "why": "Compare producer state at first observed breach", "refs": ["runs:0", "runs:1", "runs:2"]}, {"tool": "runs", "filters": {"entity": "eta"}, "why": "Compare producer state at first observed breach", "refs": ["runs:3", "runs:4", "runs:5"]}, {"tool": "runs", "filters": {"entity": "normalize"}, "why": "Compare producer state at first observed breach", "refs": ["runs:6", "runs:7", "runs:8"]}, {"tool": "runs", "filters": {"entity": "landing"}, "why": "Compare producer state at first observed breach", "refs": ["runs:9", "runs:10", "runs:11"]}, {"tool": "logs", "filters": {"entity": "normalize", "run": "normalize-580"}, "why": "Test failure mechanism against the exact run", "refs": ["logs:0"]}, {"planner": "Qwen3", "observed": {"failed": true, "healthy_baseline": true, "log_fields": [], "upstream_count": 1}, "choices": ["check local policy or configuration", "check upstream contract"], "selected": 1}, {"tool": "changes", "filters": {"entity": "landing"}, "why": "check upstream contract", "refs": []}, {"tool": "changes", "filters": {"entity": "normalize"}, "why": "check local policy or configuration", "refs": []}, {"tool": "changes", "filters": {"entity": "dispatch"}, "why": "Check for misleading downstream deployments", "refs": ["changes:0"]}, {"tool": "metrics", "filters": {"entity": "eta"}, "why": "Verify downstream SLA impact", "refs": ["metrics:3", "metrics:4", "metrics:5"]}, {"tool": "metrics", "filters": {"entity": "normalize"}, "why": "Verify downstream SLA impact", "refs": ["metrics:6", "metrics:7", "metrics:8"]}], "evidence": {"alert:0": {"record": {"entity": "dispatch", "minute": 600, "value": 47, "limit": 15}, "sha256": "59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c"}, "graph:0": {"record": {"dispatch": ["eta"], "eta": ["normalize"], "normalize": ["landing"], "landing": ["carrier"], "carrier": [], "audit": ["landing"]}, "sha256": "05b71c6fd12862d96f1dbb2c0f1ff64d87240e4191e8f3eb1a21e69e25c08299"}, "metrics:0": {"record": {"entity": "dispatch", "minute": 553, "age": 2, "limit": 15}, "sha256": "1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399"}, "metrics:1": {"record": {"entity": "dispatch", "minute": 580, "age": 27, "limit": 15}, "sha256": "1980bb2cdbbe6a081ec34e31855055258042590a6ce522ebc3ccadf99bd39de0"}, "metrics:2": {"record": {"entity": "dispatch", "minute": 600, "age": 47, "limit": 15}, "sha256": "8e0d2f958427f29a32b9e3f1e0cb75eb51f0e2fe43abf12cc49e2293290c4691"}, "runs:0": {"record": {"entity": "dispatch", "minute": 553, "state": "ok", "run": "dispatch-553"}, "sha256": "241ff7016e02cebecade95b034d6489dc3430c10838ea379e974cf6b99f10631"}, "runs:1": {"record": {"entity": "dispatch", "minute": 580, "state": "blocked", "run": "dispatch-580"}, "sha256": "7b01d39965f64d897bd6729d6ff6e17ae921de8600a47602e25c05c39c76bf34"}, "runs:2": {"record": {"entity": "dispatch", "minute": 600, "state": "blocked", "run": "dispatch-600"}, "sha256": "5631cb1e860e76d310e505681badd08ec6418d29980289fdca36f31c8807068f"}, "runs:3": {"record": {"entity": "eta", "minute": 553, "state": "ok", "run": "eta-553"}, "sha256": "3f995fa9aac33b31c9a356b8490515702f3959f511fd6754481845e7d6e82770"}, "runs:4": {"record": {"entity": "eta", "minute": 580, "state": "blocked", "run": "eta-580"}, "sha256": "1f534388f88f229a9442e889a2a8a66e276c26ca3820015448e8901038bfd47b"}, "runs:5": {"record": {"entity": "eta", "minute": 600, "state": "blocked", "run": "eta-600"}, "sha256": "03fda7885b28821a616c79c1498f948b838a87df3dbbe108f5af22cd2a59da16"}, "runs:6": {"record": {"entity": "normalize", "minute": 553, "state": "ok", "run": "normalize-553"}, "sha256": "22d92e5cc29ebf457898bc42587e451b7771a4cb48f171b3fa5e7f73a8889578"}, "runs:7": {"record": {"entity": "normalize", "minute": 580, "state": "failed", "run": "normalize-580"}, "sha256": "4602859db2d53527b0ee61fa68274d5f3e2704bc8308051fc838793b91c51fa6"}, "runs:8": {"record": {"entity": "normalize", "minute": 600, "state": "failed", "run": "normalize-600"}, "sha256": "4cf367ab167997a637cd438c3b0ce62924a6a984d5199aa20624bc4475b182ea"}, "runs:9": {"record": {"entity": "landing", "minute": 553, "state": "ok", "run": "landing-553"}, "sha256": "e1dbe9038788ef3bbaca5f7cc80731c269ee58aef462f543d2c94df8fa79544a"}, "runs:10": {"record": {"entity": "landing", "minute": 580, "state": "ok", "run": "landing-580"}, "sha256": "e38627ac78111c13c01678494eb1a1cab3db3b3d521e67e7a8fdf30619257bcc"}, "runs:11": {"record": {"entity": "landing", "minute": 600, "state": "ok", "run": "landing-600"}, "sha256": "32bafbb988ca2ce3d733fbce7254340e904f621107beaa43f7e3e5cea52fbce0"}, "logs:0": {"record": {"entity": "normalize", "minute": 580, "run": "normalize-580", "error": "execution stopped"}, "sha256": "aaf7ad6721ac632ba3251d99d79e734bb40bb4d3262b9f9d8111779d89635df6"}, "changes:0": {"record": {"entity": "dispatch", "minute": 590, "key": "theme", "before": "dark", "after": "light"}, "sha256": "6850e3dfc3e098e11aad494860dc36d1e577c337c38d7cd6df51e8a5eed390c5"}, "metrics:3": {"record": {"entity": "eta", "minute": 553, "age": 2, "limit": 15}, "sha256": "351b78d69e285f99bb461a2d188e5f8cbcc4883fe86d1a4b83485d68c7b866b1"}, "metrics:4": {"record": {"entity": "eta", "minute": 580, "age": 27, "limit": 15}, "sha256": "e6d9dcf2f8a0eed2a7be42261fbd52ab7fde026b8d4485af3e29d3d5ce80fdc1"}, "metrics:5": {"record": {"entity": "eta", "minute": 600, "age": 47, "limit": 15}, "sha256": "e0e6efea1ac559d17985957138ad0df688c34748a7e2e7f4eba5861a21c43167"}, "metrics:6": {"record": {"entity": "normalize", "minute": 553, "age": 2, "limit": 15}, "sha256": "e7cab51730d61ff78f23f8651a0ac5d2a6cbb9c7d06d6de628c976decaecc55d"}, "metrics:7": {"record": {"entity": "normalize", "minute": 580, "age": 27, "limit": 15}, "sha256": "06f75efa0dac46b637d28e8610fd0830c793b9acb7f97b3eb383eed14a7eafdd"}, "metrics:8": {"record": {"entity": "normalize", "minute": 600, "age": 47, "limit": 15}, "sha256": "7e94eb95431126dd51649e49751b4ebf31dbc4dbdbc5b66be4533be926c940e4"}}, "usage": {"model": "qwen3:8b", "calls": 1, "input_tokens": 117, "output_tokens": 7, "tools": 13, "seconds": 0.3662, "peak_rss": 30064640}, "approval": {"state": "needs evidence", "executed": false, "recommendation": null, "justification": [], "affected": ["dispatch", "eta", "normalize"]}}, "name": "103", "cases": [{"name": "101", "title": "Contract \u00b7 normalize", "status": "active"}, {"name": "102", "title": "Dependency \u00b7 carrier", "status": "active"}, {"name": "103", "title": "Active \u00b7 dispatch", "status": "active"}, {"name": "104", "title": "False Alarm \u00b7 dispatch", "status": "false alarm"}, {"name": "105", "title": "Access \u00b7 carrier", "status": "active"}, {"name": "106", "title": "Dependency \u00b7 carrier", "status": "active"}, {"name": "107", "title": "Contract \u00b7 clean", "status": "active"}, {"name": "108", "title": "Active \u00b7 dispatch", "status": "active"}, {"name": "109", "title": "Recovered \u00b7 dispatch", "status": "recovered"}, {"name": "110", "title": "Contract \u00b7 normalize", "status": "active"}], "fingerprint": "f84b92632e9783524d974f24b7b3df6c0d77450972f64d39081b672d59b1c2e1"};
 const $=id=>document.getElementById(id), E=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const glyph={
+ Overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ Investigation:'M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+ Timeline:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+ Evidence:'M5 2h10l4 4v16H5zM9 10h6M9 14h6M9 18h4',
+ Review:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6',
+ Play:'M6 4l13 8-13 8z',Pause:'M8 5v14M16 5v14',
+ Layer:'M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5',
+ Alert:'M12 3l10 18H2zM12 10v4M12 17v.1'
+};
+function icon(key){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+glyph[key]+'"/></svg>'}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let quiet=false;
+try{quiet=localStorage.getItem('tb-quiet')==='yes'}catch{}
+function motion(){
+ document.body.classList.toggle('quiet',quiet);
+ const off=quiet||reduced.matches;
+ $('motion').innerHTML=icon(off?'Play':'Pause')+'<span>Motion '+(off?'off':'on')+'</span>';
+ $('motion').title=reduced.matches?'Reduced motion enabled by device':off?'Enable motion':'Disable motion';
+ $('motion').disabled=reduced.matches;
+ $('motion').setAttribute('aria-pressed',String(!off));
+}
+motion();
+$('motion').onclick=()=>{quiet=!quiet;motion();try{localStorage.setItem('tb-quiet',quiet?'yes':'no')}catch{}};
+reduced.onchange=motion;
+
 const d=r.diagnosis,a=r.approval,s=r.signal,u=r.usage,ev=r.evidence;
 const time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const badge=(v,c='')=>'<span class="pill '+c+'">'+E(v)+'</span>';
@@ -28,25 +95,59 @@ const line=(title,text,ids=[])=>'<div class="line"><b>'+E(title)+'</b><p class="
 const entries=Object.entries(ev),samples=entries.filter(([k,v])=>k.startsWith('metrics:')&&v.record.entity===s.entity).map(([k,v])=>v.record).sort((x,y)=>x.minute-y.minute);
 const affected=a.affected.length;
 $('count').textContent=cases.length;
-for(const c of cases){
- $('cases').innerHTML+='<a href="'+E(c.name)+'.html" class="case '+(name===c.name?'on':'')+'"><small><span><i class="dot '+E(c.status)+'"></i>INC-'+E(c.name)+'</span>'+E(c.status)+'</small><b>'+E(c.title)+'</b></a>';
+let order=0,caseMarkup='';for(const c of cases){
+ caseMarkup+='<a style="--order:'+order+++'" href="'+E(c.name)+'.html" class="case '+(name===c.name?'on':'')+'"><small><span><i class="dot '+E(c.status)+'"></i>INC-'+E(c.name)+'</span>'+E(c.status)+'</small><b>'+E(c.title)+'</b></a>';
  $('mobile').add(new Option('INC-'+c.name+' · '+c.title,c.name,false,c.name===name))
 }
+$('cases').innerHTML=caseMarkup;
 $('mobile').onchange=e=>location.href=e.target.value+'.html';
 $('search').oninput=e=>document.querySelectorAll('.case').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
 $('summary').innerHTML=`<div class="row"><div class="label">Incident / INC-${E(name)} &nbsp; · &nbsp; ${time(s.minute)} UTC</div><div class="tags">${badge(r.status,r.status==='active'?'red':r.status==='unknown'?'':'green')}${badge(r.severity+' severity')}</div></div><h1>${E(s.entity)} · Data freshness</h1><p class="muted">Reported lag of ${s.value} minutes against a ${s.limit}-minute service target. ${refs(['alert:0'])}</p>`;
 function plot(){
  if(!samples.length)return '<p>Watermarks unavailable</p>';
  const peak=samples.reduce((a,b)=>Math.max(a,b.age),Math.max(1,s.limit)),first=samples[0].minute,last=samples.at(-1).minute;
- const x=m=>26+342*(m-first)/(last-first||1),y=v=>102-86*v/peak;
+ const x=m=>29+342*(m-first)/(last-first||1),y=v=>113-90*v/peak;
  const pts=samples.map(m=>x(m.minute)+','+y(m.age)).join(' ');
- return `<svg class="chart" viewBox="0 0 400 136" role="img" aria-label="Observed lag in minutes"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#446df2" stop-opacity=".24"/><stop offset="1" stop-color="#446df2" stop-opacity=".01"/></linearGradient></defs><polygon fill="url(#fill)" points="26,102 ${pts} ${x(last)},102"/><path d="M26 ${y(s.limit)}H375" stroke="#c54e38" stroke-dasharray="5 4"/><text x="27" y="${y(s.limit)-6}">SLA ${s.limit}m</text><polyline fill="none" stroke="#345ee3" stroke-width="3" points="${pts}"/>${samples.filter((m,i)=>i===0||i===samples.length-1||samples.length<=4).map(m=>`<circle cx="${x(m.minute)}" cy="${y(m.age)}" r="5" fill="#345ee3" stroke="white" stroke-width="2"><title>${m.age} minutes</title></circle><text x="${x(m.minute)}" y="127" text-anchor="middle">${time(m.minute)}</text>`).join('')}</svg>`
+ const ticks=samples.map((m,i)=>{
+ if(samples.length>6&&i!==0&&i!==samples.length-1)return '';
+ return `<g><circle class="marker" tabindex="0" role="button" aria-label="Inspect ${time(m.minute)}, ${m.age} minutes" data-point="${i}" cx="${x(m.minute)}" cy="${y(m.age)}" r="5" fill="#72f0cf" stroke="#17234d" stroke-width="2"/><text x="${x(m.minute)}" y="136" text-anchor="middle">${time(m.minute)}</text></g>`}).join('');
+ return `<svg class="chart hit" viewBox="0 0 400 144" aria-label="Freshness samples. Select a point to inspect it."><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#57f5cb" stop-opacity=".34"/><stop offset="1" stop-color="#57f5cb" stop-opacity=".01"/></linearGradient></defs>
+ ${[23,53,83,113].map(v=>'<path d="M29 '+v+'H371" stroke="#ffffff18"/>').join('')}
+ <polygon fill="url(#fill)" points="29,113 ${pts} ${x(last)},113"/>
+ <path d="M29 ${y(s.limit)}H371" stroke="#ffad92" stroke-dasharray="5 4"/><text x="30" y="${y(s.limit)-7}" class="threshold">SLA ${s.limit}m</text>
+ <polyline class="curve" pathLength="1" fill="none" stroke="#72f0cf" stroke-linejoin="round" stroke-width="3" points="${pts}"/>${ticks}
+ <path id="cross" stroke="#ffffff88" stroke-dasharray="3 3"/><circle id="focusPoint" r="9" fill="none" stroke="white" opacity="0"/></svg>`
+}
+function bindPlot(){
+ const chart=document.querySelector('.chart');if(!chart)return;
+ const ids=entries.filter(([k,v])=>k.startsWith('metrics:')&&v.record.entity===s.entity).sort((a,b)=>a[1].record.minute-b[1].record.minute);
+ const first=samples[0].minute,last=samples.at(-1).minute,peak=samples.reduce((a,b)=>Math.max(a,b.age),Math.max(1,s.limit));
+ function nearest(e){
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.getScreenCTM().inverse());
+  const target=first+(p.x-29)/342*(last-first);
+  let low=0,high=samples.length-1;
+  while(low<high){let mid=(low+high)>>1;if(samples[mid].minute<target)low=mid+1;else high=mid}
+  return low&&target-samples[low-1].minute<samples[low].minute-target?low-1:low
+ }
+ let active=-1;
+ function select(i){
+  if(i===active)return;active=i;
+  const m=samples[i<0?samples.length-1:i];
+  $('lag').textContent=m.age;$('when').textContent=time(m.minute)+' UTC';
+  const x=29+342*(m.minute-first)/(last-first||1),y=113-90*m.age/peak;
+  $('cross').setAttribute('d',i<0?'':`M${x} 10V113`);
+  for(const [key,value] of Object.entries({cx:x,cy:y,opacity:i<0?0:1}))$('focusPoint').setAttribute(key,value)
+ }
+ chart.onpointermove=e=>select(nearest(e));chart.onpointerleave=()=>select(-1);
+ chart.addEventListener('focusin',e=>select(Number(e.target.dataset.point)));chart.addEventListener('focusout',()=>select(-1));
+ chart.onclick=e=>inspect(ids[nearest(e)][0]);
+ chart.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();inspect(ids[Number(e.target.dataset.point)][0])}}
 }
 function overview(){
 const title=d?.cause||({'false alarm':'Observed lag stayed within target',unknown:'Signal cannot be verified',recovered:'Freshness has recovered'}[r.status]||'Root cause unresolved');
-return `<div class="grid"><section class="diagnosis"><div class="row"><div class="label">Root cause</div>${badge(r.confidence+' confidence',r.confidence==='high'?'green':'')}</div><h2>${E(title)}</h2><p>${E(r.confidence_basis)}</p>${refs(d?.refs||[])}${[...r.gaps,...r.flags].map(g=>'<div class="warning">'+E(g)+'</div>').join('')}</section>
-<section><div class="row"><div class="label">Observed lag</div><small>Minutes · UTC</small></div><div class="large">${r.status==='unknown'?'—':samples.at(-1)?.age??'—'} <span>min</span></div>${r.status==='unknown'?'Resolve conflicting or missing samples before plotting.':plot()}</section></div>
-<section><div class="row"><h2>Failure path</h2><button data-tab="Evidence">Inspect records ↗</button></div><div class="flow">${r.chain.map(n=>'<button class="stage '+E(n.state)+'" data-ref="'+E(n.ref)+'">'+E(n.entity)+'<small>'+E(n.state)+' · '+time(ev[n.ref].record.minute)+'</small></button>').join('<span class="arrow">→</span>')||'No verified causal path.'}</div></section>
+return `<div class="grid"><section class="diagnosis"><div class="row"><div class="label">Root cause</div>${badge(r.confidence+' confidence',r.confidence==='high'?'green':'')}</div><h2>${E(title)}</h2><p>${E(r.confidence_basis)}</p><div class="citations">${refs(d?.refs||[])}</div>${[...r.gaps,...r.flags].map(g=>'<div class="warning">'+E(g)+'</div>').join('')}</section>
+<section class="telemetry"><div class="row"><div class="label">Observed lag</div><small>Minutes · UTC</small></div><div class="row"><div class="large"><strong id="lag">${r.status==='unknown'?'—':samples.at(-1)?.age??'—'}</strong> <span>min</span></div><span class="stamp" id="when">${time(s.minute)} UTC</span></div>${r.status==='unknown'?'Resolve missing or conflicting samples before plotting.':plot()}</section></div>
+<section><div class="row"><h2>Failure path</h2>${r.chain.length?'<button class="play" id="play">'+icon('Play')+' Replay path</button>':''}</div><div class="flow ${r.chain.length>3?'long':''}">${r.chain.map((n,i)=>'<button class="stage '+E(n.state)+'" data-ref="'+E(n.ref)+'"><span class="stageIcon">'+icon(n.state==='failed'?'Alert':i===r.chain.length-1?'Overview':'Layer')+'</span><span>'+E(n.entity)+'<small>'+E(n.state)+' · '+time(ev[n.ref].record.minute)+'</small></span></button>').join('')||'No verified causal path.'}</div><div id="playback" aria-live="polite" class="playback">${r.chain.length?'Select a step to inspect its source record.':'See the investigation trace for the available evidence.'}</div></section>
 <div class="grid"><section><div class="row"><h2>Service impact</h2>${badge(affected+' breached')}</div>${Object.entries(r.impact).map(([n,v])=>line(n,v.length?v.length+' samples over SLA':r.coverage[n]?'No observed breach':'No telemetry',v)).join('')}</section>
 <section><div class="row"><h2>Decision</h2>${badge(a.state)}</div><p class="line">${E(a.recommendation?.change||'No corrective action is available for this investigation.')}</p><p class="line">${u.tools} read queries · ${u.calls} model calls · ${u.seconds.toFixed(3)} s</p><button class="primary" data-tab="Review">Open review →</button></section></div>`
 }
@@ -55,14 +156,52 @@ function timeline(){return '<section><h2>Event timeline · UTC</h2>'+r.timeline.
 function evidence(){return '<section><div class="row"><h2>'+entries.length+' retrieved records</h2><input id="filter" placeholder="Search records…" aria-label="Search records"></div>'+entries.map(([id,v])=>line(id,JSON.stringify(v.record),[id])).join('')+'</section>'}
 function review(){return '<section><div class="row"><h2>Human approval</h2>'+badge(a.state)+'</div>'+Object.entries(a.recommendation||{}).map(([k,v])=>line(k.toUpperCase(),v)).join('')+refs(a.justification)+line('No changes applied','Your decision downloads a local receipt. No system changes can be executed.')+'<textarea id="comment" placeholder="Review notes" aria-label="Review notes"></textarea><div class="tags"><button class="primary" data-action="Approve" '+(!a.recommendation?'disabled':'')+'>Approve</button><button data-action="Reject">Reject</button><button data-action="Return">Return</button></div><output id="receipt"></output></section>'}
 const pages={Overview:overview,Investigation:investigation,Timeline:timeline,Evidence:evidence,Review:review};
-function show(tab){$('nav').innerHTML=Object.keys(pages).map(k=>'<button class="'+(k===tab?'on':'')+'" data-tab="'+k+'">'+k+'</button>').join('');$('panel').innerHTML=pages[tab]();if($('filter'))$('filter').oninput=e=>document.querySelectorAll('#panel .line').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(e.target.value.toLowerCase()));window.scrollTo(0,0)}
+const views=new Map();
+let current='',timer=0;
+$('nav').innerHTML=Object.keys(pages).map(k=>'<button data-tab="'+k+'">'+icon(k)+k+'</button>').join('');
+function inspect(ref){$('drawerTitle').textContent=ref;$('record').textContent=JSON.stringify(ev[ref],null,2);$('drawer').showModal()}
+function stop(){
+ clearTimeout(timer);timer=0;
+ if($('playback'))$('playback').textContent='Select a step to inspect its source record.';
+ if($('play'))$('play').innerHTML=icon('Play')+' Replay path';
+ document.querySelectorAll('.current').forEach(el=>el.classList.remove('current'))
+}
+function replay(){
+ if(timer){stop();$('playback').textContent='Replay stopped.';return}
+ let i=0;const stages=document.querySelectorAll('.stage');
+ $('play').innerHTML=icon('Pause')+' Stop';
+ function next(){
+  if(i===stages.length){stop();$('playback').textContent='Replay complete. Select any step for the underlying execution record.';return}
+  const step=r.chain[i];
+  stages.forEach((el,j)=>el.classList.toggle('current',j===i));
+  $('playback').textContent=(i+1)+' / '+stages.length+'   ·   '+time(ev[step.ref].record.minute)+' UTC   ·   '+step.entity+'   ·   '+step.state;
+  i++;timer=setTimeout(next,1550)
+ }
+ next()
+}
+function show(tab){
+ if(current===tab)return;
+ if(current){if(timer)stop();views.get(current).hidden=true}
+ for(const btn of $('nav').children){btn.classList.toggle('on',btn.dataset.tab===tab);btn.setAttribute('aria-pressed',String(btn.dataset.tab===tab))}
+ if(!views.has(tab)){
+  const el=document.createElement('div');el.className='view';el.innerHTML=pages[tab]();views.set(tab,el);$('panel').append(el);
+  if(tab==='Overview'){bindPlot();if($('play'))$('play').onclick=replay}
+  if(tab==='Evidence'){
+    const rows=Array.from(el.querySelectorAll('.line'),node=>[node,node.textContent.toLowerCase()]);
+    let frame;
+    $('filter').oninput=e=>{const term=e.target.value.toLowerCase();cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{for(const [node,text] of rows)node.hidden=!text.includes(term)})}
+  }
+ }
+ views.get(tab).hidden=false;current=tab;
+ window.scrollTo(0,0)
+}
 function download(data,file){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download=file;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
 $('export').onclick=()=>download(r,'incident-'+name+'.json');
 $('close').onclick=()=>$('drawer').close();
 document.onclick=e=>{let b=e.target.closest('button');if(!b)return;
 const {ref,tab,action}=b.dataset;
 if(tab)show(tab);
-if(ref){$('drawerTitle').textContent=ref;$('record').textContent=JSON.stringify(ev[ref],null,2);$('drawer').showModal()}
+if(ref)inspect(ref)
 if(action){download({fingerprint,decision:action,comment:$('comment').value,time:new Date().toISOString(),executed:false},'review-'+name+'.json');$('receipt').textContent=action+' receipt generated. No changes applied.'}}
 show('Overview')
 </script></html>

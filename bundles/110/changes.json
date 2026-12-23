@@ -1,0 +1,20 @@
+[
+  {
+    "entity": "dispatch",
+    "minute": 590,
+    "key": "theme",
+    "before": "dark",
+    "after": "light"
+  },
+  {
+    "entity": "landing",
+    "minute": 585,
+    "key": "fields",
+    "before": [
+      "scan_id"
+    ],
+    "after": [
+      "event_id"
+    ]
+  }
+]

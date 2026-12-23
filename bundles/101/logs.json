@@ -1,0 +1,12 @@
+[
+  {
+    "entity": "normalize",
+    "minute": 580,
+    "run": "normalize-580",
+    "error": "missing field",
+    "required": "scan_id",
+    "available": [
+      "event_id"
+    ]
+  }
+]

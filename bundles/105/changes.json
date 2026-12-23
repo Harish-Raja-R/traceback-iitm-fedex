@@ -1,0 +1,16 @@
+[
+  {
+    "entity": "dispatch",
+    "minute": 590,
+    "key": "theme",
+    "before": "dark",
+    "after": "light"
+  },
+  {
+    "entity": "carrier",
+    "minute": 571,
+    "key": "svc-reader",
+    "before": "allow",
+    "after": "deny"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "entity": "clean",
+    "minute": 580,
+    "run": "clean-580",
+    "error": "missing field",
+    "required": "scan_id",
+    "available": [
+      "event_id"
+    ]
+  }
+]

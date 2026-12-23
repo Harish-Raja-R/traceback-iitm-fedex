@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "normalize",
+    "minute": 580,
+    "run": "normalize-580",
+    "error": "worker aborted"
+  }
+]

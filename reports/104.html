@@ -1,0 +1,151 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Traceback | Incident review</title>
+<style>
+body{font:17px/1.55 system-ui;color:#10283b;background:#f5f6f2;margin:0}main{max-width:960px;margin:auto;padding:4vw}header{background:#10283b;color:#fff;padding:20px 5%;font-weight:700;letter-spacing:2px}header span{float:right;color:#8ee1cb}h1{font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-1px;margin:20px 0}h2{font-size:22px;margin:32px 0 8px}a{color:#006e60;font:600 15px monospace}small{color:#006e60;font-weight:700;letter-spacing:1px}details,section{border-top:1px solid #b9c9c6;padding:14px 0}summary,button{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}details:target{background:#fff4ce}button{background:#103449;color:white;border:none;padding:12px;margin:4px}input{padding:10px}p{margin:8px 0}nav{margin-bottom:28px}nav a{display:inline-block;padding:6px}article{background:white;border-left:5px solid #078678;padding:18px;margin:20px 0}b{color:#134a51}
+</style><header>TRACEBACK <span>READ ONLY</span></header><main>
+<nav>Cases <a href="101.html">101</a> <a href="102.html">102</a> <a href="103.html">103</a> <a href="104.html">104</a> <a href="105.html">105</a> <a href="106.html">106</a> <a href="107.html">107</a> <a href="108.html">108</a> <a href="109.html">109</a> <a href="110.html">110</a></nav>
+<small>FALSE ALARM &nbsp; / &nbsp; INFORMATIONAL SEVERITY &nbsp; / &nbsp; LOW CAUSE CONFIDENCE</small>
+<h1>Observed freshness stayed within SLA</h1>
+<p>dispatch reported 47 minutes of lag against a 15 minute limit.</p>
+<article><b>Signal review</b> &nbsp; <p></p>
+</article>
+<h2>Observed SLA breaches</h2><p>dispatch &nbsp; No breach observed</p>
+<h2>Investigation</h2><details id="trace"><summary>Trace</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;alert&quot;,
+    &quot;filters&quot;: {},
+    &quot;why&quot;: &quot;Read the initial signal&quot;,
+    &quot;refs&quot;: [
+      <a href="#alert:0">alert:0</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;graph&quot;,
+    &quot;filters&quot;: {},
+    &quot;why&quot;: &quot;Identify producers and exposed consumers&quot;,
+    &quot;refs&quot;: [
+      <a href="#graph:0">graph:0</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;dispatch&quot;
+    },
+    &quot;why&quot;: &quot;Check observed SLA history&quot;,
+    &quot;refs&quot;: [
+      <a href="#metrics:0">metrics:0</a>,
+      <a href="#metrics:1">metrics:1</a>,
+      <a href="#metrics:2">metrics:2</a>
+    ]
+  }
+]</pre></details><details id="hypotheses"><summary>Hypotheses</summary><pre>[]</pre></details><details id="timeline"><summary>Timeline</summary><pre>[
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#metrics:0">metrics:0</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#metrics:1">metrics:1</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#alert:0">alert:0</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#metrics:2">metrics:2</a>
+  }
+]</pre></details><details id="dependencies"><summary>Dependencies</summary><pre>{
+  &quot;dispatch&quot;: [
+    &quot;eta&quot;
+  ],
+  &quot;eta&quot;: [
+    &quot;normalize&quot;
+  ],
+  &quot;normalize&quot;: [
+    &quot;landing&quot;
+  ],
+  &quot;landing&quot;: [
+    &quot;carrier&quot;
+  ],
+  &quot;carrier&quot;: [],
+  &quot;audit&quot;: [
+    &quot;landing&quot;
+  ]
+}</pre></details><details id="usage"><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;qwen3:8b&quot;,
+  &quot;calls&quot;: 0,
+  &quot;input_tokens&quot;: 0,
+  &quot;output_tokens&quot;: 0,
+  &quot;tools&quot;: 3,
+  &quot;seconds&quot;: 0.00046,
+  &quot;peak_rss&quot;: 30572544
+}</pre></details><details id="signal"><summary>Signal</summary><pre>{
+  &quot;entity&quot;: &quot;dispatch&quot;,
+  &quot;minute&quot;: 600,
+  &quot;value&quot;: 47,
+  &quot;limit&quot;: 15
+}</pre></details>
+<h2 id="review">Human review · no action</h2><section>No changes applied. Decisions download a local receipt only.
+
+<p><input placeholder="Review comment" id="note"> <button disabled>Approve</button><button>Reject</button><button>Return</button></p><output></output></section>
+<h2>Retrieved records</h2><details id="alert:0"><summary>alert:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 600,
+    &quot;value&quot;: 47,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c&quot;
+}</pre></details><details id="graph:0"><summary>graph:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;dispatch&quot;: [
+      &quot;eta&quot;
+    ],
+    &quot;eta&quot;: [
+      &quot;normalize&quot;
+    ],
+    &quot;normalize&quot;: [
+      &quot;landing&quot;
+    ],
+    &quot;landing&quot;: [
+      &quot;carrier&quot;
+    ],
+    &quot;carrier&quot;: [],
+    &quot;audit&quot;: [
+      &quot;landing&quot;
+    ]
+  },
+  &quot;sha256&quot;: &quot;05b71c6fd12862d96f1dbb2c0f1ff64d87240e4191e8f3eb1a21e69e25c08299&quot;
+}</pre></details><details id="metrics:0"><summary>metrics:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 553,
+    &quot;age&quot;: 2,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399&quot;
+}</pre></details><details id="metrics:1"><summary>metrics:1</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 580,
+    &quot;age&quot;: 2,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;1567e47dbba67c40ab3b4ad333a12efc06cb28d69b9e964ccfd929a2bb94dc5a&quot;
+}</pre></details><details id="metrics:2"><summary>metrics:2</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 600,
+    &quot;age&quot;: 2,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;245b586b15e0f6cc113ad612d7747af4da8f9a850a3f7eff7d8c15b8fe509c41&quot;
+}</pre></details></main>
+<script>const fingerprint="5508ff7287d9b1fb2bc14f86aac3d2c7be1296c58d4f4f5c426a750070c7349f";
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el){el.open=true;el.scrollIntoView()}}
+window.onhashchange=reveal;reveal()
+for(let btn of document.querySelectorAll('button'))btn.onclick=()=>{
+let decision=btn.textContent,receipt={fingerprint,decision,comment:document.querySelector('input').value,time:new Date().toISOString(),executed:false};
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt)],{type:'application/json'}));a.download='review-'+fingerprint.slice(0,10)+'.json';a.click();document.querySelector('output').textContent=decision+' recorded locally. No changes applied.'}
+</script>

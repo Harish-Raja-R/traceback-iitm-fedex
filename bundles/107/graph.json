@@ -1,0 +1,18 @@
+{
+  "dispatch": [
+    "gold"
+  ],
+  "gold": [
+    "clean"
+  ],
+  "clean": [
+    "bronze"
+  ],
+  "bronze": [
+    "vendor"
+  ],
+  "vendor": [],
+  "audit": [
+    "bronze"
+  ]
+}

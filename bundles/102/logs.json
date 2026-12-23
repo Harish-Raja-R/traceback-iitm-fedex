@@ -1,0 +1,10 @@
+[
+  {
+    "entity": "carrier",
+    "minute": 580,
+    "run": "carrier-580",
+    "error": "request refused",
+    "status": 429,
+    "remaining": 0
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "entity": "carrier",
+    "minute": 580,
+    "run": "carrier-580",
+    "error": "access denied",
+    "status": 403,
+    "principal": "svc-reader"
+  }
+]

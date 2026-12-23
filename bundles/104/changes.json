@@ -1,0 +1,9 @@
+[
+  {
+    "entity": "dispatch",
+    "minute": 590,
+    "key": "theme",
+    "before": "dark",
+    "after": "light"
+  }
+]

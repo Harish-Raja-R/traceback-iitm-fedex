@@ -1,0 +1,580 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Traceback | Incident review</title>
+<style>
+body{font:17px/1.55 system-ui;color:#10283b;background:#f5f6f2;margin:0}main{max-width:960px;margin:auto;padding:4vw}header{background:#10283b;color:#fff;padding:20px 5%;font-weight:700;letter-spacing:2px}header span{float:right;color:#8ee1cb}h1{font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-1px;margin:20px 0}h2{font-size:22px;margin:32px 0 8px}a{color:#006e60;font:600 15px monospace}small{color:#006e60;font-weight:700;letter-spacing:1px}details,section{border-top:1px solid #b9c9c6;padding:14px 0}summary,button{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}details:target{background:#fff4ce}button{background:#103449;color:white;border:none;padding:12px;margin:4px}input{padding:10px}p{margin:8px 0}nav{margin-bottom:28px}nav a{display:inline-block;padding:6px}article{background:white;border-left:5px solid #078678;padding:18px;margin:20px 0}b{color:#134a51}
+</style><header>TRACEBACK <span>READ ONLY</span></header><main>
+<nav>Cases <a href="101.html">101</a> <a href="102.html">102</a> <a href="103.html">103</a> <a href="104.html">104</a> <a href="105.html">105</a> <a href="106.html">106</a> <a href="107.html">107</a> <a href="108.html">108</a> <a href="109.html">109</a> <a href="110.html">110</a></nav>
+<small>ACTIVE &nbsp; / &nbsp; HIGH SEVERITY &nbsp; / &nbsp; HIGH CAUSE CONFIDENCE</small>
+<h1>Required field scan_id absent from input after a field list change</h1>
+<p>dispatch reported 47 minutes of lag against a 15 minute limit.</p>
+<article><b>normalize</b> &nbsp; <a href="#runs:7">runs:7</a> <a href="#logs:0">logs:0</a> <a href="#changes:1">changes:1</a><p>normalize <a href="#runs:7">runs:7</a> → eta <a href="#runs:4">runs:4</a> → dispatch <a href="#runs:1">runs:1</a></p>
+</article>
+<h2>Observed SLA breaches</h2><p>dispatch &nbsp; <a href="#metrics:1">metrics:1</a> <a href="#metrics:2">metrics:2</a></p><p>eta &nbsp; <a href="#metrics:4">metrics:4</a> <a href="#metrics:5">metrics:5</a></p><p>normalize &nbsp; <a href="#metrics:7">metrics:7</a> <a href="#metrics:8">metrics:8</a></p>
+<h2>Investigation</h2><details id="trace"><summary>Trace</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;alert&quot;,
+    &quot;filters&quot;: {},
+    &quot;why&quot;: &quot;Read the initial signal&quot;,
+    &quot;refs&quot;: [
+      <a href="#alert:0">alert:0</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;graph&quot;,
+    &quot;filters&quot;: {},
+    &quot;why&quot;: &quot;Identify producers and exposed consumers&quot;,
+    &quot;refs&quot;: [
+      <a href="#graph:0">graph:0</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;dispatch&quot;
+    },
+    &quot;why&quot;: &quot;Check observed SLA history&quot;,
+    &quot;refs&quot;: [
+      <a href="#metrics:0">metrics:0</a>,
+      <a href="#metrics:1">metrics:1</a>,
+      <a href="#metrics:2">metrics:2</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;runs&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;dispatch&quot;
+    },
+    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
+    &quot;refs&quot;: [
+      <a href="#runs:0">runs:0</a>,
+      <a href="#runs:1">runs:1</a>,
+      <a href="#runs:2">runs:2</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;runs&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;eta&quot;
+    },
+    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
+    &quot;refs&quot;: [
+      <a href="#runs:3">runs:3</a>,
+      <a href="#runs:4">runs:4</a>,
+      <a href="#runs:5">runs:5</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;runs&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;normalize&quot;
+    },
+    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
+    &quot;refs&quot;: [
+      <a href="#runs:6">runs:6</a>,
+      <a href="#runs:7">runs:7</a>,
+      <a href="#runs:8">runs:8</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;runs&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;landing&quot;
+    },
+    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
+    &quot;refs&quot;: [
+      <a href="#runs:9">runs:9</a>,
+      <a href="#runs:10">runs:10</a>,
+      <a href="#runs:11">runs:11</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;logs&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;normalize&quot;,
+      &quot;run&quot;: &quot;normalize-580&quot;
+    },
+    &quot;why&quot;: &quot;Test failure mechanism against the exact run&quot;,
+    &quot;refs&quot;: [
+      <a href="#logs:0">logs:0</a>
+    ]
+  },
+  {
+    &quot;planner&quot;: &quot;Qwen3&quot;,
+    &quot;observed&quot;: {
+      &quot;failed&quot;: true,
+      &quot;healthy_baseline&quot;: true,
+      &quot;log_fields&quot;: [
+        &quot;available&quot;,
+        &quot;required&quot;
+      ],
+      &quot;upstream_count&quot;: 1
+    },
+    &quot;choices&quot;: [
+      &quot;check local policy or configuration&quot;,
+      &quot;check upstream contract&quot;
+    ],
+    &quot;selected&quot;: 1
+  },
+  {
+    &quot;tool&quot;: &quot;changes&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;landing&quot;
+    },
+    &quot;why&quot;: &quot;check upstream contract&quot;,
+    &quot;refs&quot;: [
+      <a href="#changes:1">changes:1</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;changes&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;dispatch&quot;
+    },
+    &quot;why&quot;: &quot;Check for misleading downstream deployments&quot;,
+    &quot;refs&quot;: [
+      <a href="#changes:0">changes:0</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;eta&quot;
+    },
+    &quot;why&quot;: &quot;Verify downstream SLA impact&quot;,
+    &quot;refs&quot;: [
+      <a href="#metrics:3">metrics:3</a>,
+      <a href="#metrics:4">metrics:4</a>,
+      <a href="#metrics:5">metrics:5</a>
+    ]
+  },
+  {
+    &quot;tool&quot;: &quot;metrics&quot;,
+    &quot;filters&quot;: {
+      &quot;entity&quot;: &quot;normalize&quot;
+    },
+    &quot;why&quot;: &quot;Verify downstream SLA impact&quot;,
+    &quot;refs&quot;: [
+      <a href="#metrics:6">metrics:6</a>,
+      <a href="#metrics:7">metrics:7</a>,
+      <a href="#metrics:8">metrics:8</a>
+    ]
+  }
+]</pre></details><details id="hypotheses"><summary>Hypotheses</summary><pre>[
+  {
+    &quot;test&quot;: &quot;landing failed&quot;,
+    &quot;result&quot;: &quot;healthy at sampled run&quot;,
+    &quot;refs&quot;: [
+      <a href="#runs:10">runs:10</a>
+    ]
+  },
+  {
+    &quot;test&quot;: &quot;Change at landing&quot;,
+    &quot;result&quot;: &quot;candidate&quot;,
+    &quot;refs&quot;: [
+      <a href="#changes:1">changes:1</a>,
+      <a href="#runs:7">runs:7</a>
+    ]
+  },
+  {
+    &quot;test&quot;: &quot;Change at dispatch&quot;,
+    &quot;result&quot;: &quot;outside causal window or scope&quot;,
+    &quot;refs&quot;: [
+      <a href="#changes:0">changes:0</a>,
+      <a href="#runs:7">runs:7</a>
+    ]
+  },
+  {
+    &quot;test&quot;: &quot;Contract violation&quot;,
+    &quot;result&quot;: &quot;supported&quot;,
+    &quot;refs&quot;: [
+      <a href="#runs:7">runs:7</a>,
+      <a href="#logs:0">logs:0</a>,
+      <a href="#changes:1">changes:1</a>
+    ]
+  },
+  {
+    &quot;test&quot;: &quot;Quota exhaustion&quot;,
+    &quot;result&quot;: &quot;unconfirmed&quot;,
+    &quot;refs&quot;: [
+      <a href="#logs:0">logs:0</a>
+    ]
+  },
+  {
+    &quot;test&quot;: &quot;Permission denial&quot;,
+    &quot;result&quot;: &quot;unconfirmed&quot;,
+    &quot;refs&quot;: [
+      <a href="#logs:0">logs:0</a>
+    ]
+  }
+]</pre></details><details id="timeline"><summary>Timeline</summary><pre>[
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#metrics:0">metrics:0</a>
+  },
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#runs:0">runs:0</a>
+  },
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#runs:3">runs:3</a>
+  },
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#runs:6">runs:6</a>
+  },
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#runs:9">runs:9</a>
+  },
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#metrics:3">metrics:3</a>
+  },
+  {
+    &quot;minute&quot;: 553,
+    &quot;ref&quot;: <a href="#metrics:6">metrics:6</a>
+  },
+  {
+    &quot;minute&quot;: 570,
+    &quot;ref&quot;: <a href="#changes:1">changes:1</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#metrics:1">metrics:1</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#runs:1">runs:1</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#runs:4">runs:4</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#runs:7">runs:7</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#runs:10">runs:10</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#logs:0">logs:0</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#metrics:4">metrics:4</a>
+  },
+  {
+    &quot;minute&quot;: 580,
+    &quot;ref&quot;: <a href="#metrics:7">metrics:7</a>
+  },
+  {
+    &quot;minute&quot;: 590,
+    &quot;ref&quot;: <a href="#changes:0">changes:0</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#alert:0">alert:0</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#metrics:2">metrics:2</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#runs:2">runs:2</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#runs:5">runs:5</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#runs:8">runs:8</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#runs:11">runs:11</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#metrics:5">metrics:5</a>
+  },
+  {
+    &quot;minute&quot;: 600,
+    &quot;ref&quot;: <a href="#metrics:8">metrics:8</a>
+  }
+]</pre></details><details id="dependencies"><summary>Dependencies</summary><pre>{
+  &quot;dispatch&quot;: [
+    &quot;eta&quot;
+  ],
+  &quot;eta&quot;: [
+    &quot;normalize&quot;
+  ],
+  &quot;normalize&quot;: [
+    &quot;landing&quot;
+  ],
+  &quot;landing&quot;: [
+    &quot;carrier&quot;
+  ],
+  &quot;carrier&quot;: [],
+  &quot;audit&quot;: [
+    &quot;landing&quot;
+  ]
+}</pre></details><details id="usage"><summary>Usage</summary><pre>{
+  &quot;model&quot;: &quot;qwen3:8b&quot;,
+  &quot;calls&quot;: 1,
+  &quot;input_tokens&quot;: 122,
+  &quot;output_tokens&quot;: 7,
+  &quot;tools&quot;: 12,
+  &quot;seconds&quot;: 0.28139,
+  &quot;peak_rss&quot;: 30490624
+}</pre></details><details id="signal"><summary>Signal</summary><pre>{
+  &quot;entity&quot;: &quot;dispatch&quot;,
+  &quot;minute&quot;: 600,
+  &quot;value&quot;: 47,
+  &quot;limit&quot;: 15
+}</pre></details>
+<h2 id="review">Human review · pending</h2><section>No changes applied. Decisions download a local receipt only.
+<p><b>Target</b> &nbsp; normalize</p><p><b>Change</b> &nbsp; Restore compatibility for scan_id at the input adapter after confirming field semantics.</p><p><b>Risk</b> &nbsp; Incorrect mapping may misroute scans.</p><p><b>Validate</b> &nbsp; Compare both schemas, unique IDs, row counts and freshness against SLA.</p><p><b>Rollback</b> &nbsp; Revert adapter version and reconcile duplicate scans before replay.</p>
+<p><input placeholder="Review comment" id="note"> <button >Approve</button><button>Reject</button><button>Return</button></p><output></output></section>
+<h2>Retrieved records</h2><details id="alert:0"><summary>alert:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 600,
+    &quot;value&quot;: 47,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c&quot;
+}</pre></details><details id="graph:0"><summary>graph:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;dispatch&quot;: [
+      &quot;eta&quot;
+    ],
+    &quot;eta&quot;: [
+      &quot;normalize&quot;
+    ],
+    &quot;normalize&quot;: [
+      &quot;landing&quot;
+    ],
+    &quot;landing&quot;: [
+      &quot;carrier&quot;
+    ],
+    &quot;carrier&quot;: [],
+    &quot;audit&quot;: [
+      &quot;landing&quot;
+    ]
+  },
+  &quot;sha256&quot;: &quot;05b71c6fd12862d96f1dbb2c0f1ff64d87240e4191e8f3eb1a21e69e25c08299&quot;
+}</pre></details><details id="metrics:0"><summary>metrics:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 553,
+    &quot;age&quot;: 2,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399&quot;
+}</pre></details><details id="metrics:1"><summary>metrics:1</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 580,
+    &quot;age&quot;: 27,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;1980bb2cdbbe6a081ec34e31855055258042590a6ce522ebc3ccadf99bd39de0&quot;
+}</pre></details><details id="metrics:2"><summary>metrics:2</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 600,
+    &quot;age&quot;: 47,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;8e0d2f958427f29a32b9e3f1e0cb75eb51f0e2fe43abf12cc49e2293290c4691&quot;
+}</pre></details><details id="runs:0"><summary>runs:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 553,
+    &quot;state&quot;: &quot;ok&quot;,
+    &quot;run&quot;: &quot;dispatch-553&quot;
+  },
+  &quot;sha256&quot;: &quot;241ff7016e02cebecade95b034d6489dc3430c10838ea379e974cf6b99f10631&quot;
+}</pre></details><details id="runs:1"><summary>runs:1</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 580,
+    &quot;state&quot;: &quot;blocked&quot;,
+    &quot;run&quot;: &quot;dispatch-580&quot;
+  },
+  &quot;sha256&quot;: &quot;7b01d39965f64d897bd6729d6ff6e17ae921de8600a47602e25c05c39c76bf34&quot;
+}</pre></details><details id="runs:2"><summary>runs:2</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 600,
+    &quot;state&quot;: &quot;blocked&quot;,
+    &quot;run&quot;: &quot;dispatch-600&quot;
+  },
+  &quot;sha256&quot;: &quot;5631cb1e860e76d310e505681badd08ec6418d29980289fdca36f31c8807068f&quot;
+}</pre></details><details id="runs:3"><summary>runs:3</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;eta&quot;,
+    &quot;minute&quot;: 553,
+    &quot;state&quot;: &quot;ok&quot;,
+    &quot;run&quot;: &quot;eta-553&quot;
+  },
+  &quot;sha256&quot;: &quot;3f995fa9aac33b31c9a356b8490515702f3959f511fd6754481845e7d6e82770&quot;
+}</pre></details><details id="runs:4"><summary>runs:4</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;eta&quot;,
+    &quot;minute&quot;: 580,
+    &quot;state&quot;: &quot;blocked&quot;,
+    &quot;run&quot;: &quot;eta-580&quot;
+  },
+  &quot;sha256&quot;: &quot;1f534388f88f229a9442e889a2a8a66e276c26ca3820015448e8901038bfd47b&quot;
+}</pre></details><details id="runs:5"><summary>runs:5</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;eta&quot;,
+    &quot;minute&quot;: 600,
+    &quot;state&quot;: &quot;blocked&quot;,
+    &quot;run&quot;: &quot;eta-600&quot;
+  },
+  &quot;sha256&quot;: &quot;03fda7885b28821a616c79c1498f948b838a87df3dbbe108f5af22cd2a59da16&quot;
+}</pre></details><details id="runs:6"><summary>runs:6</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;normalize&quot;,
+    &quot;minute&quot;: 553,
+    &quot;state&quot;: &quot;ok&quot;,
+    &quot;run&quot;: &quot;normalize-553&quot;
+  },
+  &quot;sha256&quot;: &quot;22d92e5cc29ebf457898bc42587e451b7771a4cb48f171b3fa5e7f73a8889578&quot;
+}</pre></details><details id="runs:7"><summary>runs:7</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;normalize&quot;,
+    &quot;minute&quot;: 580,
+    &quot;state&quot;: &quot;failed&quot;,
+    &quot;run&quot;: &quot;normalize-580&quot;
+  },
+  &quot;sha256&quot;: &quot;4602859db2d53527b0ee61fa68274d5f3e2704bc8308051fc838793b91c51fa6&quot;
+}</pre></details><details id="runs:8"><summary>runs:8</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;normalize&quot;,
+    &quot;minute&quot;: 600,
+    &quot;state&quot;: &quot;failed&quot;,
+    &quot;run&quot;: &quot;normalize-600&quot;
+  },
+  &quot;sha256&quot;: &quot;4cf367ab167997a637cd438c3b0ce62924a6a984d5199aa20624bc4475b182ea&quot;
+}</pre></details><details id="runs:9"><summary>runs:9</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;landing&quot;,
+    &quot;minute&quot;: 553,
+    &quot;state&quot;: &quot;ok&quot;,
+    &quot;run&quot;: &quot;landing-553&quot;
+  },
+  &quot;sha256&quot;: &quot;e1dbe9038788ef3bbaca5f7cc80731c269ee58aef462f543d2c94df8fa79544a&quot;
+}</pre></details><details id="runs:10"><summary>runs:10</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;landing&quot;,
+    &quot;minute&quot;: 580,
+    &quot;state&quot;: &quot;ok&quot;,
+    &quot;run&quot;: &quot;landing-580&quot;
+  },
+  &quot;sha256&quot;: &quot;e38627ac78111c13c01678494eb1a1cab3db3b3d521e67e7a8fdf30619257bcc&quot;
+}</pre></details><details id="runs:11"><summary>runs:11</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;landing&quot;,
+    &quot;minute&quot;: 600,
+    &quot;state&quot;: &quot;ok&quot;,
+    &quot;run&quot;: &quot;landing-600&quot;
+  },
+  &quot;sha256&quot;: &quot;32bafbb988ca2ce3d733fbce7254340e904f621107beaa43f7e3e5cea52fbce0&quot;
+}</pre></details><details id="logs:0"><summary>logs:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;normalize&quot;,
+    &quot;minute&quot;: 580,
+    &quot;run&quot;: &quot;normalize-580&quot;,
+    &quot;error&quot;: &quot;missing field&quot;,
+    &quot;required&quot;: &quot;scan_id&quot;,
+    &quot;available&quot;: [
+      &quot;event_id&quot;
+    ]
+  },
+  &quot;sha256&quot;: &quot;2243cf3ad22a5092fb896a5e9c5ac777d1a9b1aa4a176efc9f9a13e1eb1fb547&quot;
+}</pre></details><details id="changes:1"><summary>changes:1</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;landing&quot;,
+    &quot;minute&quot;: 570,
+    &quot;key&quot;: &quot;fields&quot;,
+    &quot;before&quot;: [
+      &quot;scan_id&quot;
+    ],
+    &quot;after&quot;: [
+      &quot;event_id&quot;
+    ]
+  },
+  &quot;sha256&quot;: &quot;4b8d5f363910f5800ac08af6ca174821a8d82c7f32c57464aadb6ac4525663d1&quot;
+}</pre></details><details id="changes:0"><summary>changes:0</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;dispatch&quot;,
+    &quot;minute&quot;: 590,
+    &quot;key&quot;: &quot;theme&quot;,
+    &quot;before&quot;: &quot;dark&quot;,
+    &quot;after&quot;: &quot;light&quot;
+  },
+  &quot;sha256&quot;: &quot;6850e3dfc3e098e11aad494860dc36d1e577c337c38d7cd6df51e8a5eed390c5&quot;
+}</pre></details><details id="metrics:3"><summary>metrics:3</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;eta&quot;,
+    &quot;minute&quot;: 553,
+    &quot;age&quot;: 2,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;351b78d69e285f99bb461a2d188e5f8cbcc4883fe86d1a4b83485d68c7b866b1&quot;
+}</pre></details><details id="metrics:4"><summary>metrics:4</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;eta&quot;,
+    &quot;minute&quot;: 580,
+    &quot;age&quot;: 27,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;e6d9dcf2f8a0eed2a7be42261fbd52ab7fde026b8d4485af3e29d3d5ce80fdc1&quot;
+}</pre></details><details id="metrics:5"><summary>metrics:5</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;eta&quot;,
+    &quot;minute&quot;: 600,
+    &quot;age&quot;: 47,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;e0e6efea1ac559d17985957138ad0df688c34748a7e2e7f4eba5861a21c43167&quot;
+}</pre></details><details id="metrics:6"><summary>metrics:6</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;normalize&quot;,
+    &quot;minute&quot;: 553,
+    &quot;age&quot;: 2,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;e7cab51730d61ff78f23f8651a0ac5d2a6cbb9c7d06d6de628c976decaecc55d&quot;
+}</pre></details><details id="metrics:7"><summary>metrics:7</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;normalize&quot;,
+    &quot;minute&quot;: 580,
+    &quot;age&quot;: 27,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;06f75efa0dac46b637d28e8610fd0830c793b9acb7f97b3eb383eed14a7eafdd&quot;
+}</pre></details><details id="metrics:8"><summary>metrics:8</summary><pre>{
+  &quot;record&quot;: {
+    &quot;entity&quot;: &quot;normalize&quot;,
+    &quot;minute&quot;: 600,
+    &quot;age&quot;: 47,
+    &quot;limit&quot;: 15
+  },
+  &quot;sha256&quot;: &quot;7e94eb95431126dd51649e49751b4ebf31dbc4dbdbc5b66be4533be926c940e4&quot;
+}</pre></details></main>
+<script>const fingerprint="3ab999e89e205eae5ff5e59eda549550629d50a4a342a0de01096211a52b4766";
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el){el.open=true;el.scrollIntoView()}}
+window.onhashchange=reveal;reveal()
+for(let btn of document.querySelectorAll('button'))btn.onclick=()=>{
+let decision=btn.textContent,receipt={fingerprint,decision,comment:document.querySelector('input').value,time:new Date().toISOString(),executed:false};
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt)],{type:'application/json'}));a.download='review-'+fingerprint.slice(0,10)+'.json';a.click();document.querySelector('output').textContent=decision+' recorded locally. No changes applied.'}
+</script>

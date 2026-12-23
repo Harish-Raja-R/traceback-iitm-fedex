@@ -1,0 +1,78 @@
+{
+  "id": "2bba06d22fd4",
+  "signal": {
+    "entity": "dispatch",
+    "minute": 600,
+    "value": 47,
+    "limit": 15
+  },
+  "diagnosis": null,
+  "confidence": "low",
+  "gaps": [],
+  "approval": {
+    "state": "no action",
+    "executed": false,
+    "recommendation": null,
+    "justification": [],
+    "affected": []
+  },
+  "evidence": {
+    "alert:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "value": 47,
+        "limit": 15
+      },
+      "sha256": "59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c"
+    },
+    "graph:0": {
+      "record": {
+        "dispatch": [
+          "eta"
+        ],
+        "eta": [
+          "normalize"
+        ],
+        "normalize": [
+          "landing"
+        ],
+        "landing": [
+          "carrier"
+        ],
+        "carrier": [],
+        "audit": [
+          "landing"
+        ]
+      },
+      "sha256": "05b71c6fd12862d96f1dbb2c0f1ff64d87240e4191e8f3eb1a21e69e25c08299"
+    },
+    "metrics:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399"
+    },
+    "metrics:1": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 580,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "1567e47dbba67c40ab3b4ad333a12efc06cb28d69b9e964ccfd929a2bb94dc5a"
+    },
+    "metrics:2": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "245b586b15e0f6cc113ad612d7747af4da8f9a850a3f7eff7d8c15b8fe509c41"
+    }
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "id": "9dc46147cbfc",
+  "signal": {
+    "entity": "dispatch",
+    "minute": 600,
+    "value": 47,
+    "limit": 15
+  },
+  "trace": [
+    {
+      "tool": "alert",
+      "filters": {},
+      "why": "Read the initial signal",
+      "refs": [
+        "alert:0"
+      ]
+    },
+    {
+      "tool": "graph",
+      "filters": {},
+      "why": "Identify producers and exposed consumers",
+      "refs": [
+        "graph:0"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "dispatch"
+      },
+      "why": "Check observed SLA history",
+      "refs": [
+        "metrics:0",
+        "metrics:1",
+        "metrics:2"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "dispatch"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:0",
+        "runs:1",
+        "runs:2"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "gold"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:3",
+        "runs:4",
+        "runs:5"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "clean"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:6",
+        "runs:7",
+        "runs:8"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "bronze"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:9",
+        "runs:10",
+        "runs:11"
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "entity": "clean",
+        "run": "clean-580"
+      },
+      "why": "Test failure mechanism against the exact run",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "planner": "Qwen3",
+      "observed": {
+        "failed": true,
+        "healthy_baseline": true,
+        "log_fields": [
+          "available",
+          "required"
+        ],
+        "upstream_count": 1
+      },
+      "choices": [
+        "check local policy or configuration",
+        "check upstream contract"
+      ],
+      "selected": 1
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "entity": "bronze"
+      },
+      "why": "check upstream contract",
+      "refs": [
+        "changes:1"
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "entity": "dispatch"
+      },
+      "why": "Check for misleading downstream deployments",
+      "refs": [
+        "changes:0"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "clean"
+      },
+      "why": "Verify downstream SLA impact",
+      "refs": [
+        "metrics:6",
+        "metrics:7",
+        "metrics:8"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "gold"
+      },
+      "why": "Verify downstream SLA impact",
+      "refs": [
+        "metrics:3",
+        "metrics:4",
+        "metrics:5"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "test": "bronze failed",
+      "result": "healthy at sampled run",
+      "refs": [
+        "runs:10"
+      ]
+    },
+    {
+      "test": "Change at bronze",
+      "result": "candidate",
+      "refs": [
+        "changes:1",
+        "runs:7"
+      ]
+    },
+    {
+      "test": "Change at dispatch",
+      "result": "outside causal window or scope",
+      "refs": [
+        "changes:0",
+        "runs:7"
+      ]
+    },
+    {
+      "test": "Contract violation",
+      "result": "supported",
+      "refs": [
+        "runs:7",
+        "logs:0",
+        "changes:1"
+      ]
+    },
+    {
+      "test": "Quota exhaustion",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "test": "Permission denial",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "minute": 553,
+      "ref": "metrics:0"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:0"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:3"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:6"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:9"
+    },
+    {
+      "minute": 553,
+      "ref": "metrics:6"
+    },
+    {
+      "minute": 553,
+      "ref": "metrics:3"
+    },
+    {
+      "minute": 570,
+      "ref": "changes:1"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:1"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:1"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:4"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:7"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:10"
+    },
+    {
+      "minute": 580,
+      "ref": "logs:0"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:7"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:4"
+    },
+    {
+      "minute": 590,
+      "ref": "changes:0"
+    },
+    {
+      "minute": 600,
+      "ref": "alert:0"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:2"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:2"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:5"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:8"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:11"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:8"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:5"
+    }
+  ],
+  "chain": [
+    {
+      "entity": "clean",
+      "state": "failed",
+      "ref": "runs:7"
+    },
+    {
+      "entity": "gold",
+      "state": "blocked",
+      "ref": "runs:4"
+    },
+    {
+      "entity": "dispatch",
+      "state": "blocked",
+      "ref": "runs:1"
+    }
+  ],
+  "confidence": "high",
+  "gaps": [],
+  "flags": [],
+  "evidence": {
+    "alert:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "value": 47,
+        "limit": 15
+      },
+      "sha256": "59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c"
+    },
+    "graph:0": {
+      "record": {
+        "dispatch": [
+          "gold"
+        ],
+        "gold": [
+          "clean"
+        ],
+        "clean": [
+          "bronze"
+        ],
+        "bronze": [
+          "vendor"
+        ],
+        "vendor": [],
+        "audit": [
+          "bronze"
+        ]
+      },
+      "sha256": "7ed946974d9fa29c1ab58cf5619a92d1b4818ab6c8c283edfcb5b87301b9a6cc"
+    },
+    "metrics:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399"
+    },
+    "metrics:1": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "1980bb2cdbbe6a081ec34e31855055258042590a6ce522ebc3ccadf99bd39de0"
+    },
+    "metrics:2": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "8e0d2f958427f29a32b9e3f1e0cb75eb51f0e2fe43abf12cc49e2293290c4691"
+    },
+    "runs:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 553,
+        "state": "ok",
+        "run": "dispatch-553"
+      },
+      "sha256": "241ff7016e02cebecade95b034d6489dc3430c10838ea379e974cf6b99f10631"
+    },
+    "runs:1": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 580,
+        "state": "blocked",
+        "run": "dispatch-580"
+      },
+      "sha256": "7b01d39965f64d897bd6729d6ff6e17ae921de8600a47602e25c05c39c76bf34"
+    },
+    "runs:2": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "state": "blocked",
+        "run": "dispatch-600"
+      },
+      "sha256": "5631cb1e860e76d310e505681badd08ec6418d29980289fdca36f31c8807068f"
+    },
+    "runs:3": {
+      "record": {
+        "entity": "gold",
+        "minute": 553,
+        "state": "ok",
+        "run": "gold-553"
+      },
+      "sha256": "5887354e4a4034ff3ac3c9ccac09d803d12835428ac8e236beea3f13e05d1e0e"
+    },
+    "runs:4": {
+      "record": {
+        "entity": "gold",
+        "minute": 580,
+        "state": "blocked",
+        "run": "gold-580"
+      },
+      "sha256": "efcab7ed8089411e5b9bf2865b0a7192a4023198d52c6038275200e56d78cc12"
+    },
+    "runs:5": {
+      "record": {
+        "entity": "gold",
+        "minute": 600,
+        "state": "blocked",
+        "run": "gold-600"
+      },
+      "sha256": "c2322c5a3b9711ea9a2dc777e8233d52af8d0d7dedf78d5d02eb23e37eddf0b6"
+    },
+    "runs:6": {
+      "record": {
+        "entity": "clean",
+        "minute": 553,
+        "state": "ok",
+        "run": "clean-553"
+      },
+      "sha256": "81bc240cf273cfad3095e9e813c30e7318844634a34e51fcbb2d2c5ff7920776"
+    },
+    "runs:7": {
+      "record": {
+        "entity": "clean",
+        "minute": 580,
+        "state": "failed",
+        "run": "clean-580"
+      },
+      "sha256": "27b943c28fa000a49a2029ef35ed9a2769eca35c6a2d0cc342bb4ba38d9c4e60"
+    },
+    "runs:8": {
+      "record": {
+        "entity": "clean",
+        "minute": 600,
+        "state": "failed",
+        "run": "clean-600"
+      },
+      "sha256": "6071b47ba5b500b38691f6d85b724f1c65865330c54e94b4e3e196950659213c"
+    },
+    "runs:9": {
+      "record": {
+        "entity": "bronze",
+        "minute": 553,
+        "state": "ok",
+        "run": "bronze-553"
+      },
+      "sha256": "298eda138d248a51dd714b42e103ccb9e26840eeb333a907f4a5955f5e159b18"
+    },
+    "runs:10": {
+      "record": {
+        "entity": "bronze",
+        "minute": 580,
+        "state": "ok",
+        "run": "bronze-580"
+      },
+      "sha256": "2df6afecdf77cd3c6af0cf624422ba48cd13195d1092604c01f319182b344a08"
+    },
+    "runs:11": {
+      "record": {
+        "entity": "bronze",
+        "minute": 600,
+        "state": "ok",
+        "run": "bronze-600"
+      },
+      "sha256": "1411208d9f15b57fdddf05427b38930dae8d093523e9c465c712adda078e26f0"
+    },
+    "logs:0": {
+      "record": {
+        "entity": "clean",
+        "minute": 580,
+        "run": "clean-580",
+        "error": "missing field",
+        "required": "scan_id",
+        "available": [
+          "event_id"
+        ]
+      },
+      "sha256": "3d8ac90846abef5e25d6cc2122157a05d52d39e2712337db42acd0e98fd332a8"
+    },
+    "changes:1": {
+      "record": {
+        "entity": "bronze",
+        "minute": 570,
+        "key": "fields",
+        "before": [
+          "scan_id"
+        ],
+        "after": [
+          "event_id"
+        ]
+      },
+      "sha256": "08c357abf62da5d6e7cad83e9abcfd8b2e53b1c4a83aeef592577a4a815c1fd5"
+    },
+    "changes:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 590,
+        "key": "theme",
+        "before": "dark",
+        "after": "light"
+      },
+      "sha256": "6850e3dfc3e098e11aad494860dc36d1e577c337c38d7cd6df51e8a5eed390c5"
+    },
+    "metrics:6": {
+      "record": {
+        "entity": "clean",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "1319a2831c903acaa4ccaa056d161a5211fe2671ece826f857186bbea9c25f72"
+    },
+    "metrics:7": {
+      "record": {
+        "entity": "clean",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "40ed5d6de70ea660e0749a78e1e4a8bfce5b2dff253450a4ec0321f62b15f200"
+    },
+    "metrics:8": {
+      "record": {
+        "entity": "clean",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "86c71104ac7c52e0954b7d7ac1f1737fef7262ca3fd2fdd934cd58b4c6fc9aff"
+    },
+    "metrics:3": {
+      "record": {
+        "entity": "gold",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "f570ec3d544890b70507c9e4ba292f6f5e33547658736111afb413aa255d658e"
+    },
+    "metrics:4": {
+      "record": {
+        "entity": "gold",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "12458b2008a309ac36b89171082c49d504ff358bc55c67e528020ce8ba836992"
+    },
+    "metrics:5": {
+      "record": {
+        "entity": "gold",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "6e9b5cbdf6f3c2f5ade5175db107e66bd4199b53f0490d9952857b0edcdd694b"
+    }
+  }
+}

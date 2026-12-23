@@ -1,6 +1,15 @@
 # Traceback
 An offline incident investigator for exported platform snapshots. Open [case 101](reports/101.html) locally or run the commands below. HTML reports use local files, so download and extract the project before opening them. No API keys, cloud accounts or Python packages are required for the rule-based investigation.
 
+## IITM–FedEx submission
+
+- [Source code](agent.py) and [report generator](run.py)
+- [Design document](Design.pdf), [presentation](Presentation.pdf) and [demo video](Demo.webm)
+- [Approval packages](approval-packages/) and [investigation reasoning traces](reasoning-traces/) for all ten incidents
+- [Usage declaration](USAGE.md), [sample inputs](bundles/) and [full reports](reports/)
+
+The approval and trace folders preserve the submitted model run. Each trace records tool choices, evidence, competing hypotheses and conclusions. The reports directory contains the matching human-readable HTML and full JSON outputs.
+
 ## Run
 Use macOS or Linux with Python 3.11+ (tested with 3.15.3). From the project root run
 
@@ -41,4 +50,4 @@ Each JSON report includes id, signal, status, severity, diagnosis (nullable comp
 The default policy assumes the monitored target is critical and any sampled breach counts. It uses the first observed breach and latest preceding run. It assumes aligned clocks, valid typed inputs, one incident per bundle and complete dependency metadata. Sparse sampling can miss transient events. Malformed JSON or missing required fields may stop the CLI. Missing auxiliary files are flagged. Unknown mechanisms remain unresolved. Masking is heuristic and cannot guarantee removal of arbitrary secrets. Use a separate read-only mount and trusted output directory for evaluation. No live cloud connector, automatic repair, arbitrary SQL, or free-text parsing is included.
 
 ## Attribution
-Implementation and synthetic fixtures were generated with OpenAI Codex assistance. Review and disclose AI assistance under the organizer's rules. Python standard library (PSF), optional Ollama (MIT) and Qwen3 8B (Apache 2.0, https://huggingface.co/Qwen/Qwen3-8B) are external components. Model weights are not bundled. See USAGE.md for measured usage. PROJECT_PLAN.md is the initial proposal, not the implemented specification.
+Implementation and synthetic fixtures were generated with OpenAI Codex assistance. Review and disclose AI assistance under the organizer's rules. Python standard library (PSF), optional Ollama (MIT) and Qwen3 8B (Apache 2.0, https://huggingface.co/Qwen/Qwen3-8B) are external components. Model weights are not bundled. See USAGE.md for measured usage. 

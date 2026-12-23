@@ -1,0 +1,776 @@
+{
+  "id": "7b0e785436cb",
+  "signal": {
+    "entity": "dispatch",
+    "minute": 600,
+    "value": 47,
+    "limit": 15
+  },
+  "trace": [
+    {
+      "tool": "alert",
+      "filters": {},
+      "why": "Read the initial signal",
+      "refs": [
+        "alert:0"
+      ]
+    },
+    {
+      "tool": "graph",
+      "filters": {},
+      "why": "Identify producers and exposed consumers",
+      "refs": [
+        "graph:0"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "dispatch"
+      },
+      "why": "Check observed SLA history",
+      "refs": [
+        "metrics:0",
+        "metrics:1",
+        "metrics:2"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "dispatch"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:0",
+        "runs:1",
+        "runs:2"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "eta"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:3",
+        "runs:4",
+        "runs:5"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "normalize"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:6",
+        "runs:7",
+        "runs:8"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "landing"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:9",
+        "runs:10",
+        "runs:11"
+      ]
+    },
+    {
+      "tool": "runs",
+      "filters": {
+        "entity": "carrier"
+      },
+      "why": "Compare producer state at first observed breach",
+      "refs": [
+        "runs:12",
+        "runs:13",
+        "runs:14"
+      ]
+    },
+    {
+      "tool": "logs",
+      "filters": {
+        "entity": "carrier",
+        "run": "carrier-580"
+      },
+      "why": "Test failure mechanism against the exact run",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "planner": "Qwen3",
+      "observed": {
+        "failed": true,
+        "healthy_baseline": true,
+        "log_fields": [
+          "remaining",
+          "status"
+        ],
+        "upstream_count": 0,
+        "quota_counters": false
+      },
+      "choices": [
+        "check local policy or configuration",
+        "check quota telemetry"
+      ],
+      "selected": 0
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "entity": "carrier"
+      },
+      "why": "check local policy or configuration",
+      "refs": []
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "carrier"
+      },
+      "why": "Look for independent quota counters",
+      "refs": [
+        "metrics:12",
+        "metrics:13",
+        "metrics:14"
+      ]
+    },
+    {
+      "tool": "changes",
+      "filters": {
+        "entity": "dispatch"
+      },
+      "why": "Check for misleading downstream deployments",
+      "refs": [
+        "changes:0"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "audit"
+      },
+      "why": "Verify downstream SLA impact",
+      "refs": [
+        "metrics:15",
+        "metrics:16",
+        "metrics:17"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "carrier"
+      },
+      "why": "Verify downstream SLA impact",
+      "refs": [
+        "metrics:12",
+        "metrics:13",
+        "metrics:14"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "eta"
+      },
+      "why": "Verify downstream SLA impact",
+      "refs": [
+        "metrics:3",
+        "metrics:4",
+        "metrics:5"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "landing"
+      },
+      "why": "Verify downstream SLA impact",
+      "refs": [
+        "metrics:9",
+        "metrics:10",
+        "metrics:11"
+      ]
+    },
+    {
+      "tool": "metrics",
+      "filters": {
+        "entity": "normalize"
+      },
+      "why": "Verify downstream SLA impact",
+      "refs": [
+        "metrics:6",
+        "metrics:7",
+        "metrics:8"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "test": "Change at dispatch",
+      "result": "outside causal window or scope",
+      "refs": [
+        "changes:0",
+        "runs:13"
+      ]
+    },
+    {
+      "test": "Contract violation",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "test": "Quota exhaustion",
+      "result": "supported",
+      "refs": [
+        "runs:13",
+        "logs:0"
+      ]
+    },
+    {
+      "test": "Permission denial",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "minute": 553,
+      "ref": "metrics:0"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:0"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:3"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:6"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:9"
+    },
+    {
+      "minute": 553,
+      "ref": "runs:12"
+    },
+    {
+      "minute": 553,
+      "ref": "metrics:12"
+    },
+    {
+      "minute": 553,
+      "ref": "metrics:15"
+    },
+    {
+      "minute": 553,
+      "ref": "metrics:3"
+    },
+    {
+      "minute": 553,
+      "ref": "metrics:9"
+    },
+    {
+      "minute": 553,
+      "ref": "metrics:6"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:1"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:1"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:4"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:7"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:10"
+    },
+    {
+      "minute": 580,
+      "ref": "runs:13"
+    },
+    {
+      "minute": 580,
+      "ref": "logs:0"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:13"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:16"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:4"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:10"
+    },
+    {
+      "minute": 580,
+      "ref": "metrics:7"
+    },
+    {
+      "minute": 590,
+      "ref": "changes:0"
+    },
+    {
+      "minute": 600,
+      "ref": "alert:0"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:2"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:2"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:5"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:8"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:11"
+    },
+    {
+      "minute": 600,
+      "ref": "runs:14"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:14"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:17"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:5"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:11"
+    },
+    {
+      "minute": 600,
+      "ref": "metrics:8"
+    }
+  ],
+  "chain": [
+    {
+      "entity": "carrier",
+      "state": "failed",
+      "ref": "runs:13"
+    },
+    {
+      "entity": "landing",
+      "state": "blocked",
+      "ref": "runs:10"
+    },
+    {
+      "entity": "normalize",
+      "state": "blocked",
+      "ref": "runs:7"
+    },
+    {
+      "entity": "eta",
+      "state": "blocked",
+      "ref": "runs:4"
+    },
+    {
+      "entity": "dispatch",
+      "state": "blocked",
+      "ref": "runs:1"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": [],
+  "flags": [],
+  "evidence": {
+    "alert:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "value": 47,
+        "limit": 15
+      },
+      "sha256": "59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c"
+    },
+    "graph:0": {
+      "record": {
+        "dispatch": [
+          "eta"
+        ],
+        "eta": [
+          "normalize"
+        ],
+        "normalize": [
+          "landing"
+        ],
+        "landing": [
+          "carrier"
+        ],
+        "carrier": [],
+        "audit": [
+          "landing"
+        ]
+      },
+      "sha256": "05b71c6fd12862d96f1dbb2c0f1ff64d87240e4191e8f3eb1a21e69e25c08299"
+    },
+    "metrics:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399"
+    },
+    "metrics:1": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "1980bb2cdbbe6a081ec34e31855055258042590a6ce522ebc3ccadf99bd39de0"
+    },
+    "metrics:2": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "8e0d2f958427f29a32b9e3f1e0cb75eb51f0e2fe43abf12cc49e2293290c4691"
+    },
+    "runs:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 553,
+        "state": "ok",
+        "run": "dispatch-553"
+      },
+      "sha256": "241ff7016e02cebecade95b034d6489dc3430c10838ea379e974cf6b99f10631"
+    },
+    "runs:1": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 580,
+        "state": "blocked",
+        "run": "dispatch-580"
+      },
+      "sha256": "7b01d39965f64d897bd6729d6ff6e17ae921de8600a47602e25c05c39c76bf34"
+    },
+    "runs:2": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 600,
+        "state": "blocked",
+        "run": "dispatch-600"
+      },
+      "sha256": "5631cb1e860e76d310e505681badd08ec6418d29980289fdca36f31c8807068f"
+    },
+    "runs:3": {
+      "record": {
+        "entity": "eta",
+        "minute": 553,
+        "state": "ok",
+        "run": "eta-553"
+      },
+      "sha256": "3f995fa9aac33b31c9a356b8490515702f3959f511fd6754481845e7d6e82770"
+    },
+    "runs:4": {
+      "record": {
+        "entity": "eta",
+        "minute": 580,
+        "state": "blocked",
+        "run": "eta-580"
+      },
+      "sha256": "1f534388f88f229a9442e889a2a8a66e276c26ca3820015448e8901038bfd47b"
+    },
+    "runs:5": {
+      "record": {
+        "entity": "eta",
+        "minute": 600,
+        "state": "blocked",
+        "run": "eta-600"
+      },
+      "sha256": "03fda7885b28821a616c79c1498f948b838a87df3dbbe108f5af22cd2a59da16"
+    },
+    "runs:6": {
+      "record": {
+        "entity": "normalize",
+        "minute": 553,
+        "state": "ok",
+        "run": "normalize-553"
+      },
+      "sha256": "22d92e5cc29ebf457898bc42587e451b7771a4cb48f171b3fa5e7f73a8889578"
+    },
+    "runs:7": {
+      "record": {
+        "entity": "normalize",
+        "minute": 580,
+        "state": "blocked",
+        "run": "normalize-580"
+      },
+      "sha256": "8dc3f4130225f091cd915539f75caead26f9b09a152ba242b095fbb0807ae2e5"
+    },
+    "runs:8": {
+      "record": {
+        "entity": "normalize",
+        "minute": 600,
+        "state": "blocked",
+        "run": "normalize-600"
+      },
+      "sha256": "359a3c7dc3cdeb803d94e803d62219c8ec5214d352e1439243808c17268716c0"
+    },
+    "runs:9": {
+      "record": {
+        "entity": "landing",
+        "minute": 553,
+        "state": "ok",
+        "run": "landing-553"
+      },
+      "sha256": "e1dbe9038788ef3bbaca5f7cc80731c269ee58aef462f543d2c94df8fa79544a"
+    },
+    "runs:10": {
+      "record": {
+        "entity": "landing",
+        "minute": 580,
+        "state": "blocked",
+        "run": "landing-580"
+      },
+      "sha256": "f4db5ceef4d64f4de12b1ba93e0560cd7ef4fb2c79e83f0453b71bc5577e004e"
+    },
+    "runs:11": {
+      "record": {
+        "entity": "landing",
+        "minute": 600,
+        "state": "blocked",
+        "run": "landing-600"
+      },
+      "sha256": "fb77ef122851ab81556a38f1395dc74c2fa5eed1f3eed64ca14b67e7ad7ac168"
+    },
+    "runs:12": {
+      "record": {
+        "entity": "carrier",
+        "minute": 553,
+        "state": "ok",
+        "run": "carrier-553"
+      },
+      "sha256": "3afeac95e80cd3e92c28a46d1144a5ec185c032c847d65e7dddaca93389ec6c1"
+    },
+    "runs:13": {
+      "record": {
+        "entity": "carrier",
+        "minute": 580,
+        "state": "failed",
+        "run": "carrier-580"
+      },
+      "sha256": "f365f64fcf96416caea477ce098996db0e7d91ffe8f2d9ded6a3ffe0dd2e780d"
+    },
+    "runs:14": {
+      "record": {
+        "entity": "carrier",
+        "minute": 600,
+        "state": "failed",
+        "run": "carrier-600"
+      },
+      "sha256": "df7d4827ec1f14f93ffff27e9d99e0d81b01252afb8ab6261db8d7826e3e5c53"
+    },
+    "logs:0": {
+      "record": {
+        "entity": "carrier",
+        "minute": 580,
+        "run": "carrier-580",
+        "error": "request refused",
+        "status": 429,
+        "remaining": 0
+      },
+      "sha256": "b8cd59762a526deba38af2c3094177f897919a9e60489139264a3c3e639c666f"
+    },
+    "metrics:12": {
+      "record": {
+        "entity": "carrier",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "3b8fedfb00ca502c18540a1166caf6229ac7470f53f67fb19291188e134de23f"
+    },
+    "metrics:13": {
+      "record": {
+        "entity": "carrier",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "1022fdf39f160bc1b306c5ab495d817196e965ef3c3ca1bafa9b3a8b666ac460"
+    },
+    "metrics:14": {
+      "record": {
+        "entity": "carrier",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "5130837f04dce185fd4751e0785e6547c16300718655fd7a98e0cc0e5ffb0f58"
+    },
+    "changes:0": {
+      "record": {
+        "entity": "dispatch",
+        "minute": 590,
+        "key": "theme",
+        "before": "dark",
+        "after": "light"
+      },
+      "sha256": "6850e3dfc3e098e11aad494860dc36d1e577c337c38d7cd6df51e8a5eed390c5"
+    },
+    "metrics:15": {
+      "record": {
+        "entity": "audit",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "e2ab009c5322e7f72d1480d97f750addfab9344e4b14be20429095dc7d4c3b41"
+    },
+    "metrics:16": {
+      "record": {
+        "entity": "audit",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "80da7d136cf1abb64dc40f3a6a850ddb0c29d8344fa4626fff4f74c5b9acf5dc"
+    },
+    "metrics:17": {
+      "record": {
+        "entity": "audit",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "130f27b3b780258c6aded54cb3dbde44e0a7849701f08e9ca6870ae0db16cc28"
+    },
+    "metrics:3": {
+      "record": {
+        "entity": "eta",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "351b78d69e285f99bb461a2d188e5f8cbcc4883fe86d1a4b83485d68c7b866b1"
+    },
+    "metrics:4": {
+      "record": {
+        "entity": "eta",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "e6d9dcf2f8a0eed2a7be42261fbd52ab7fde026b8d4485af3e29d3d5ce80fdc1"
+    },
+    "metrics:5": {
+      "record": {
+        "entity": "eta",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "e0e6efea1ac559d17985957138ad0df688c34748a7e2e7f4eba5861a21c43167"
+    },
+    "metrics:9": {
+      "record": {
+        "entity": "landing",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "116cd258545202e5e58683ae9f18ca2998e6c747a3bac683bfc71840133d6a29"
+    },
+    "metrics:10": {
+      "record": {
+        "entity": "landing",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "dd165cd70eb4b455ff1712f5e4b9b265cdbc54fc79ebdd9df49c662aae20b0b4"
+    },
+    "metrics:11": {
+      "record": {
+        "entity": "landing",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "e6df6942c38be6c0931560c1ba0dec21adb7e69d90a130ad9068ac43cee65005"
+    },
+    "metrics:6": {
+      "record": {
+        "entity": "normalize",
+        "minute": 553,
+        "age": 2,
+        "limit": 15
+      },
+      "sha256": "e7cab51730d61ff78f23f8651a0ac5d2a6cbb9c7d06d6de628c976decaecc55d"
+    },
+    "metrics:7": {
+      "record": {
+        "entity": "normalize",
+        "minute": 580,
+        "age": 27,
+        "limit": 15
+      },
+      "sha256": "06f75efa0dac46b637d28e8610fd0830c793b9acb7f97b3eb383eed14a7eafdd"
+    },
+    "metrics:8": {
+      "record": {
+        "entity": "normalize",
+        "minute": 600,
+        "age": 47,
+        "limit": 15
+      },
+      "sha256": "7e94eb95431126dd51649e49751b4ebf31dbc4dbdbc5b66be4533be926c940e4"
+    }
+  }
+}

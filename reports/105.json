@@ -1,4 +1,13 @@
 {
+  "confidence_basis": "Direct run evidence and a matching change within the failure window.",
+  "coverage": {
+    "audit": 3,
+    "carrier": 3,
+    "dispatch": 3,
+    "eta": 3,
+    "landing": 3,
+    "normalize": 3
+  },
   "id": "2433ed44b18b",
   "chain": [
     {
@@ -103,7 +112,7 @@
     },
     {
       "test": "Change at dispatch",
-      "result": "outside causal window or scope",
+      "result": "superseded or outside causal window or scope",
       "refs": [
         "changes:0",
         "runs:13"
@@ -130,6 +139,13 @@
         "runs:13",
         "logs:0",
         "changes:1"
+      ]
+    },
+    {
+      "test": "Configuration drift",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
       ]
     }
   ],
@@ -860,8 +876,8 @@
     "input_tokens": 122,
     "output_tokens": 7,
     "tools": 17,
-    "seconds": 0.36542,
-    "peak_rss": 30572544
+    "seconds": 0.36908,
+    "peak_rss": 30113792
   },
   "approval": {
     "state": "pending",

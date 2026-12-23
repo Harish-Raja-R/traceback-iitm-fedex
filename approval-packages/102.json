@@ -16,6 +16,7 @@
     ]
   },
   "confidence": "medium",
+  "confidence_basis": "Direct observation with missing corroboration or unresolved gaps.",
   "gaps": [],
   "approval": {
     "state": "pending",

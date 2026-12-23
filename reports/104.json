@@ -1,4 +1,8 @@
 {
+  "confidence_basis": "No active failure mechanism established.",
+  "coverage": {
+    "dispatch": 3
+  },
   "id": "2bba06d22fd4",
   "chain": [],
   "signal": {
@@ -148,8 +152,8 @@
     "input_tokens": 0,
     "output_tokens": 0,
     "tools": 3,
-    "seconds": 0.00046,
-    "peak_rss": 30572544
+    "seconds": 0.00044,
+    "peak_rss": 30064640
   },
   "approval": {
     "state": "no action",

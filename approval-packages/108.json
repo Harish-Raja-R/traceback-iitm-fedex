@@ -8,6 +8,7 @@
   },
   "diagnosis": null,
   "confidence": "low",
+  "confidence_basis": "No unique, supported failure mechanism.",
   "gaps": [
     "Need detailed failure logs and configuration for normalize"
   ],

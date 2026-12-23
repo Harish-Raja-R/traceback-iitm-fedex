@@ -8,6 +8,7 @@
   },
   "diagnosis": null,
   "confidence": "low",
+  "confidence_basis": "No active failure mechanism established.",
   "gaps": [],
   "approval": {
     "state": "no action",

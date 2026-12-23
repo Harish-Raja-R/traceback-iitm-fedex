@@ -169,7 +169,7 @@
     },
     {
       "test": "Change at dispatch",
-      "result": "outside causal window or scope",
+      "result": "superseded or outside causal window or scope",
       "refs": [
         "changes:0",
         "runs:7"
@@ -191,6 +191,13 @@
     },
     {
       "test": "Permission denial",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "test": "Configuration drift",
       "result": "unconfirmed",
       "refs": [
         "logs:0"
@@ -297,6 +304,7 @@
   ],
   "chain": [],
   "confidence": "low",
+  "confidence_basis": "No unique, supported failure mechanism.",
   "gaps": [
     "Need detailed failure logs and configuration for normalize"
   ],

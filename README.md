@@ -1,6 +1,8 @@
 # Traceback
 An offline incident investigator for exported platform snapshots. Open [case 101](reports/101.html) locally or run the commands below. HTML reports use local files, so download and extract the project before opening them. No API keys, cloud accounts or Python packages are required for the rule-based investigation.
 
+![Traceback workspace](Preview.png)
+
 ## IITM–FedEx submission
 
 - [Source code](agent.py) and [report generator](run.py)
@@ -37,8 +39,8 @@ Each bundle contains six UTF-8 JSON files under 2 MB each. Use integer minutes o
 | graph.json | Object mapping each entity to its list of upstream IDs |
 | runs.json | Array of entity, minute, unique run and state (ok, failed or blocked) |
 | metrics.json | Array of entity, minute, age and limit |
-| logs.json | Array of entity, minute, run, error and optional structured fields. Use required and available for contracts, status and remaining for throttling, status and principal for access |
-| changes.json | Array of entity, minute, key, before and after. Fields changes use key fields and arrays. Access changes use principal as key and allow or deny as values |
+| logs.json | Array of entity, minute, run, error and optional structured fields. Use required and available for contracts, status and remaining for throttling, status and principal for access, or setting, expected and observed for configuration drift |
+| changes.json | Array of entity, minute, key, before and after. Fields changes use key fields and arrays. Access changes use principal as key and allow or deny as values. Configuration changes use the setting name as key |
 
 ## Output contract
 Each JSON report includes id, signal, status, severity, diagnosis (nullable component, domain, cause and refs), chain (ordered execution states), dependencies, impact (breach references per component), confidence, gaps, flags, hypotheses, timeline, trace, evidence, usage and approval. Evidence keys use filename stem and zero-based array offset. Each entry has a sanitized record and its digest. Trace lists query purpose, filters, retrieved IDs and model choices. Approval includes state, affected components, justification IDs, executed=false and an optional recommendation with target, change, risk, validation and rollback. The HTML view is derived from the same object.
@@ -47,7 +49,16 @@ Each JSON report includes id, signal, status, severity, diagnosis (nullable comp
 101 shows a missing required field. 102 has the same alert and an exhausted quota. 103 lacks a detailed error. 104 contradicts the signal. 105 links a denial to a policy change. 106 contains a fake token and an injection attempt. 107 renames components. 108 has an unfamiliar worker error. 109 recovers. 110 has a change that comes too late. These are authored regression fixtures, not independent generalization evidence.
 
 ## Boundaries
-The default policy assumes the monitored target is critical and any sampled breach counts. It uses the first observed breach and latest preceding run. It assumes aligned clocks, valid typed inputs, one incident per bundle and complete dependency metadata. Sparse sampling can miss transient events. Malformed JSON or missing required fields may stop the CLI. Missing auxiliary files are flagged. Unknown mechanisms remain unresolved. Masking is heuristic and cannot guarantee removal of arbitrary secrets. Use a separate read-only mount and trusted output directory for evaluation. No live cloud connector, automatic repair, arbitrary SQL, or free-text parsing is included.
+The default policy assumes the monitored target is critical and any sampled breach counts. It uses the start of the latest breach episode and latest preceding run. It assumes aligned clocks, valid typed inputs, one incident per bundle and complete dependency metadata. Sparse sampling can miss transient events. Malformed JSON or missing required fields may stop the CLI. Missing auxiliary files are flagged. Unknown mechanisms remain unresolved. Masking is heuristic and cannot guarantee removal of arbitrary secrets. Use a separate read-only mount and trusted output directory for evaluation. No live cloud connector, automatic repair, arbitrary SQL, or free-text parsing is included.
+
+## Verification and performance
+
+- Run `python3 -m unittest -v` for 13 regression tests, including duplicate logs, superseded policies, conflicting telemetry, malformed data, configuration drift, future records and recovery.
+- Run `python3 benchmark.py` for the 200-consumer fan-out workload. See [measurements](USAGE.md).
+- Run `python3 run.py --model --publish-samples` to refresh all local reports, traces and approval packages together. This overwrites the included sample outputs. No network publication occurs.
+- Run `python3 verify.py` before packaging to check trace references, digests, report consistency and approval state. Run this on the matching exported batch, since ordinary demo runs only refresh reports.
+
+The interactive report is self-contained. Use the case search, select any execution on the failure path to view its record, and open Investigation for alternative explanations. Review receipts are local files. The browser does not store comments after leaving the tab.
 
 ## Attribution
 Implementation and synthetic fixtures were generated with OpenAI Codex assistance. Review and disclose AI assistance under the organizer's rules. Python standard library (PSF), optional Ollama (MIT) and Qwen3 8B (Apache 2.0, https://huggingface.co/Qwen/Qwen3-8B) are external components. Model weights are not bundled. See USAGE.md for measured usage. 

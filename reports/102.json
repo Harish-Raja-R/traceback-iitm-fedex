@@ -1,4 +1,13 @@
 {
+  "confidence_basis": "Direct observation with missing corroboration or unresolved gaps.",
+  "coverage": {
+    "audit": 3,
+    "carrier": 3,
+    "dispatch": 3,
+    "eta": 3,
+    "landing": 3,
+    "normalize": 3
+  },
   "id": "7b0e785436cb",
   "chain": [
     {
@@ -94,7 +103,7 @@
   "hypotheses": [
     {
       "test": "Change at dispatch",
-      "result": "outside causal window or scope",
+      "result": "superseded or outside causal window or scope",
       "refs": [
         "changes:0",
         "runs:13"
@@ -117,6 +126,13 @@
     },
     {
       "test": "Permission denial",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "test": "Configuration drift",
       "result": "unconfirmed",
       "refs": [
         "logs:0"
@@ -834,8 +850,8 @@
     "input_tokens": 122,
     "output_tokens": 7,
     "tools": 17,
-    "seconds": 0.38047,
-    "peak_rss": 30490624
+    "seconds": 0.38486,
+    "peak_rss": 30048256
   },
   "approval": {
     "state": "pending",

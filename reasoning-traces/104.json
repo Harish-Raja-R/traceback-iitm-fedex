@@ -57,6 +57,7 @@
   ],
   "chain": [],
   "confidence": "low",
+  "confidence_basis": "No active failure mechanism established.",
   "gaps": [],
   "flags": [],
   "evidence": {

@@ -228,7 +228,7 @@
     },
     {
       "test": "Change at dispatch",
-      "result": "outside causal window or scope",
+      "result": "superseded or outside causal window or scope",
       "refs": [
         "changes:0",
         "runs:13"
@@ -255,6 +255,13 @@
         "runs:13",
         "logs:0",
         "changes:1"
+      ]
+    },
+    {
+      "test": "Configuration drift",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
       ]
     }
   ],
@@ -436,6 +443,7 @@
     }
   ],
   "confidence": "high",
+  "confidence_basis": "Direct run evidence and a matching change within the failure window.",
   "gaps": [],
   "flags": [],
   "evidence": {

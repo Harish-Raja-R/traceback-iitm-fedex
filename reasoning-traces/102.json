@@ -218,7 +218,7 @@
   "hypotheses": [
     {
       "test": "Change at dispatch",
-      "result": "outside causal window or scope",
+      "result": "superseded or outside causal window or scope",
       "refs": [
         "changes:0",
         "runs:13"
@@ -241,6 +241,13 @@
     },
     {
       "test": "Permission denial",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "test": "Configuration drift",
       "result": "unconfirmed",
       "refs": [
         "logs:0"
@@ -421,6 +428,7 @@
     }
   ],
   "confidence": "medium",
+  "confidence_basis": "Direct observation with missing corroboration or unresolved gaps.",
   "gaps": [],
   "flags": [],
   "evidence": {

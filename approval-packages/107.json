@@ -17,6 +17,7 @@
     ]
   },
   "confidence": "high",
+  "confidence_basis": "Direct run evidence and a matching change within the failure window.",
   "gaps": [],
   "approval": {
     "state": "pending",

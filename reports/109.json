@@ -1,4 +1,10 @@
 {
+  "confidence_basis": "No unique, supported failure mechanism.",
+  "coverage": {
+    "dispatch": 3,
+    "eta": 3,
+    "normalize": 3
+  },
   "id": "1a7f492b3d92",
   "chain": [],
   "signal": {
@@ -54,7 +60,7 @@
     },
     {
       "test": "Change at dispatch",
-      "result": "outside causal window or scope",
+      "result": "superseded or outside causal window or scope",
       "refs": [
         "changes:0",
         "runs:7"
@@ -76,6 +82,13 @@
     },
     {
       "test": "Permission denial",
+      "result": "unconfirmed",
+      "refs": [
+        "logs:0"
+      ]
+    },
+    {
+      "test": "Configuration drift",
       "result": "unconfirmed",
       "refs": [
         "logs:0"
@@ -579,11 +592,11 @@
     "input_tokens": 117,
     "output_tokens": 7,
     "tools": 13,
-    "seconds": 0.26686,
-    "peak_rss": 30670848
+    "seconds": 0.26894,
+    "peak_rss": 30375936
   },
   "approval": {
-    "state": "needs evidence",
+    "state": "no action",
     "executed": false,
     "recommendation": null,
     "justification": [],

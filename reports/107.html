@@ -1,580 +1,68 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Traceback | Incident review</title>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Traceback · Incident workspace</title>
 <style>
-body{font:17px/1.55 system-ui;color:#10283b;background:#f5f6f2;margin:0}main{max-width:960px;margin:auto;padding:4vw}header{background:#10283b;color:#fff;padding:20px 5%;font-weight:700;letter-spacing:2px}header span{float:right;color:#8ee1cb}h1{font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-1px;margin:20px 0}h2{font-size:22px;margin:32px 0 8px}a{color:#006e60;font:600 15px monospace}small{color:#006e60;font-weight:700;letter-spacing:1px}details,section{border-top:1px solid #b9c9c6;padding:14px 0}summary,button{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}details:target{background:#fff4ce}button{background:#103449;color:white;border:none;padding:12px;margin:4px}input{padding:10px}p{margin:8px 0}nav{margin-bottom:28px}nav a{display:inline-block;padding:6px}article{background:white;border-left:5px solid #078678;padding:18px;margin:20px 0}b{color:#134a51}
-</style><header>TRACEBACK <span>READ ONLY</span></header><main>
-<nav>Cases <a href="101.html">101</a> <a href="102.html">102</a> <a href="103.html">103</a> <a href="104.html">104</a> <a href="105.html">105</a> <a href="106.html">106</a> <a href="107.html">107</a> <a href="108.html">108</a> <a href="109.html">109</a> <a href="110.html">110</a></nav>
-<small>ACTIVE &nbsp; / &nbsp; HIGH SEVERITY &nbsp; / &nbsp; HIGH CAUSE CONFIDENCE</small>
-<h1>Required field scan_id absent from input after a field list change</h1>
-<p>dispatch reported 47 minutes of lag against a 15 minute limit.</p>
-<article><b>clean</b> &nbsp; <a href="#runs:7">runs:7</a> <a href="#logs:0">logs:0</a> <a href="#changes:1">changes:1</a><p>clean <a href="#runs:7">runs:7</a> → gold <a href="#runs:4">runs:4</a> → dispatch <a href="#runs:1">runs:1</a></p>
-</article>
-<h2>Observed SLA breaches</h2><p>clean &nbsp; <a href="#metrics:7">metrics:7</a> <a href="#metrics:8">metrics:8</a></p><p>dispatch &nbsp; <a href="#metrics:1">metrics:1</a> <a href="#metrics:2">metrics:2</a></p><p>gold &nbsp; <a href="#metrics:4">metrics:4</a> <a href="#metrics:5">metrics:5</a></p>
-<h2>Investigation</h2><details id="trace"><summary>Trace</summary><pre>[
-  {
-    &quot;tool&quot;: &quot;alert&quot;,
-    &quot;filters&quot;: {},
-    &quot;why&quot;: &quot;Read the initial signal&quot;,
-    &quot;refs&quot;: [
-      <a href="#alert:0">alert:0</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;graph&quot;,
-    &quot;filters&quot;: {},
-    &quot;why&quot;: &quot;Identify producers and exposed consumers&quot;,
-    &quot;refs&quot;: [
-      <a href="#graph:0">graph:0</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;metrics&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;dispatch&quot;
-    },
-    &quot;why&quot;: &quot;Check observed SLA history&quot;,
-    &quot;refs&quot;: [
-      <a href="#metrics:0">metrics:0</a>,
-      <a href="#metrics:1">metrics:1</a>,
-      <a href="#metrics:2">metrics:2</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;runs&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;dispatch&quot;
-    },
-    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
-    &quot;refs&quot;: [
-      <a href="#runs:0">runs:0</a>,
-      <a href="#runs:1">runs:1</a>,
-      <a href="#runs:2">runs:2</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;runs&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;gold&quot;
-    },
-    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
-    &quot;refs&quot;: [
-      <a href="#runs:3">runs:3</a>,
-      <a href="#runs:4">runs:4</a>,
-      <a href="#runs:5">runs:5</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;runs&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;clean&quot;
-    },
-    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
-    &quot;refs&quot;: [
-      <a href="#runs:6">runs:6</a>,
-      <a href="#runs:7">runs:7</a>,
-      <a href="#runs:8">runs:8</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;runs&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;bronze&quot;
-    },
-    &quot;why&quot;: &quot;Compare producer state at first observed breach&quot;,
-    &quot;refs&quot;: [
-      <a href="#runs:9">runs:9</a>,
-      <a href="#runs:10">runs:10</a>,
-      <a href="#runs:11">runs:11</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;logs&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;clean&quot;,
-      &quot;run&quot;: &quot;clean-580&quot;
-    },
-    &quot;why&quot;: &quot;Test failure mechanism against the exact run&quot;,
-    &quot;refs&quot;: [
-      <a href="#logs:0">logs:0</a>
-    ]
-  },
-  {
-    &quot;planner&quot;: &quot;Qwen3&quot;,
-    &quot;observed&quot;: {
-      &quot;failed&quot;: true,
-      &quot;healthy_baseline&quot;: true,
-      &quot;log_fields&quot;: [
-        &quot;available&quot;,
-        &quot;required&quot;
-      ],
-      &quot;upstream_count&quot;: 1
-    },
-    &quot;choices&quot;: [
-      &quot;check local policy or configuration&quot;,
-      &quot;check upstream contract&quot;
-    ],
-    &quot;selected&quot;: 1
-  },
-  {
-    &quot;tool&quot;: &quot;changes&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;bronze&quot;
-    },
-    &quot;why&quot;: &quot;check upstream contract&quot;,
-    &quot;refs&quot;: [
-      <a href="#changes:1">changes:1</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;changes&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;dispatch&quot;
-    },
-    &quot;why&quot;: &quot;Check for misleading downstream deployments&quot;,
-    &quot;refs&quot;: [
-      <a href="#changes:0">changes:0</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;metrics&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;clean&quot;
-    },
-    &quot;why&quot;: &quot;Verify downstream SLA impact&quot;,
-    &quot;refs&quot;: [
-      <a href="#metrics:6">metrics:6</a>,
-      <a href="#metrics:7">metrics:7</a>,
-      <a href="#metrics:8">metrics:8</a>
-    ]
-  },
-  {
-    &quot;tool&quot;: &quot;metrics&quot;,
-    &quot;filters&quot;: {
-      &quot;entity&quot;: &quot;gold&quot;
-    },
-    &quot;why&quot;: &quot;Verify downstream SLA impact&quot;,
-    &quot;refs&quot;: [
-      <a href="#metrics:3">metrics:3</a>,
-      <a href="#metrics:4">metrics:4</a>,
-      <a href="#metrics:5">metrics:5</a>
-    ]
-  }
-]</pre></details><details id="hypotheses"><summary>Hypotheses</summary><pre>[
-  {
-    &quot;test&quot;: &quot;bronze failed&quot;,
-    &quot;result&quot;: &quot;healthy at sampled run&quot;,
-    &quot;refs&quot;: [
-      <a href="#runs:10">runs:10</a>
-    ]
-  },
-  {
-    &quot;test&quot;: &quot;Change at bronze&quot;,
-    &quot;result&quot;: &quot;candidate&quot;,
-    &quot;refs&quot;: [
-      <a href="#changes:1">changes:1</a>,
-      <a href="#runs:7">runs:7</a>
-    ]
-  },
-  {
-    &quot;test&quot;: &quot;Change at dispatch&quot;,
-    &quot;result&quot;: &quot;outside causal window or scope&quot;,
-    &quot;refs&quot;: [
-      <a href="#changes:0">changes:0</a>,
-      <a href="#runs:7">runs:7</a>
-    ]
-  },
-  {
-    &quot;test&quot;: &quot;Contract violation&quot;,
-    &quot;result&quot;: &quot;supported&quot;,
-    &quot;refs&quot;: [
-      <a href="#runs:7">runs:7</a>,
-      <a href="#logs:0">logs:0</a>,
-      <a href="#changes:1">changes:1</a>
-    ]
-  },
-  {
-    &quot;test&quot;: &quot;Quota exhaustion&quot;,
-    &quot;result&quot;: &quot;unconfirmed&quot;,
-    &quot;refs&quot;: [
-      <a href="#logs:0">logs:0</a>
-    ]
-  },
-  {
-    &quot;test&quot;: &quot;Permission denial&quot;,
-    &quot;result&quot;: &quot;unconfirmed&quot;,
-    &quot;refs&quot;: [
-      <a href="#logs:0">logs:0</a>
-    ]
-  }
-]</pre></details><details id="timeline"><summary>Timeline</summary><pre>[
-  {
-    &quot;minute&quot;: 553,
-    &quot;ref&quot;: <a href="#metrics:0">metrics:0</a>
-  },
-  {
-    &quot;minute&quot;: 553,
-    &quot;ref&quot;: <a href="#runs:0">runs:0</a>
-  },
-  {
-    &quot;minute&quot;: 553,
-    &quot;ref&quot;: <a href="#runs:3">runs:3</a>
-  },
-  {
-    &quot;minute&quot;: 553,
-    &quot;ref&quot;: <a href="#runs:6">runs:6</a>
-  },
-  {
-    &quot;minute&quot;: 553,
-    &quot;ref&quot;: <a href="#runs:9">runs:9</a>
-  },
-  {
-    &quot;minute&quot;: 553,
-    &quot;ref&quot;: <a href="#metrics:6">metrics:6</a>
-  },
-  {
-    &quot;minute&quot;: 553,
-    &quot;ref&quot;: <a href="#metrics:3">metrics:3</a>
-  },
-  {
-    &quot;minute&quot;: 570,
-    &quot;ref&quot;: <a href="#changes:1">changes:1</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#metrics:1">metrics:1</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#runs:1">runs:1</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#runs:4">runs:4</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#runs:7">runs:7</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#runs:10">runs:10</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#logs:0">logs:0</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#metrics:7">metrics:7</a>
-  },
-  {
-    &quot;minute&quot;: 580,
-    &quot;ref&quot;: <a href="#metrics:4">metrics:4</a>
-  },
-  {
-    &quot;minute&quot;: 590,
-    &quot;ref&quot;: <a href="#changes:0">changes:0</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#alert:0">alert:0</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#metrics:2">metrics:2</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#runs:2">runs:2</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#runs:5">runs:5</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#runs:8">runs:8</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#runs:11">runs:11</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#metrics:8">metrics:8</a>
-  },
-  {
-    &quot;minute&quot;: 600,
-    &quot;ref&quot;: <a href="#metrics:5">metrics:5</a>
-  }
-]</pre></details><details id="dependencies"><summary>Dependencies</summary><pre>{
-  &quot;dispatch&quot;: [
-    &quot;gold&quot;
-  ],
-  &quot;gold&quot;: [
-    &quot;clean&quot;
-  ],
-  &quot;clean&quot;: [
-    &quot;bronze&quot;
-  ],
-  &quot;bronze&quot;: [
-    &quot;vendor&quot;
-  ],
-  &quot;vendor&quot;: [],
-  &quot;audit&quot;: [
-    &quot;bronze&quot;
-  ]
-}</pre></details><details id="usage"><summary>Usage</summary><pre>{
-  &quot;model&quot;: &quot;qwen3:8b&quot;,
-  &quot;calls&quot;: 1,
-  &quot;input_tokens&quot;: 122,
-  &quot;output_tokens&quot;: 7,
-  &quot;tools&quot;: 12,
-  &quot;seconds&quot;: 0.36375,
-  &quot;peak_rss&quot;: 30670848
-}</pre></details><details id="signal"><summary>Signal</summary><pre>{
-  &quot;entity&quot;: &quot;dispatch&quot;,
-  &quot;minute&quot;: 600,
-  &quot;value&quot;: 47,
-  &quot;limit&quot;: 15
-}</pre></details>
-<h2 id="review">Human review · pending</h2><section>No changes applied. Decisions download a local receipt only.
-<p><b>Target</b> &nbsp; clean</p><p><b>Change</b> &nbsp; Restore compatibility for scan_id at the input adapter after confirming field semantics.</p><p><b>Risk</b> &nbsp; Incorrect mapping may misroute scans.</p><p><b>Validate</b> &nbsp; Compare both schemas, unique IDs, row counts and freshness against SLA.</p><p><b>Rollback</b> &nbsp; Revert adapter version and reconcile duplicate scans before replay.</p>
-<p><input placeholder="Review comment" id="note"> <button >Approve</button><button>Reject</button><button>Return</button></p><output></output></section>
-<h2>Retrieved records</h2><details id="alert:0"><summary>alert:0</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 600,
-    &quot;value&quot;: 47,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c&quot;
-}</pre></details><details id="graph:0"><summary>graph:0</summary><pre>{
-  &quot;record&quot;: {
-    &quot;dispatch&quot;: [
-      &quot;gold&quot;
-    ],
-    &quot;gold&quot;: [
-      &quot;clean&quot;
-    ],
-    &quot;clean&quot;: [
-      &quot;bronze&quot;
-    ],
-    &quot;bronze&quot;: [
-      &quot;vendor&quot;
-    ],
-    &quot;vendor&quot;: [],
-    &quot;audit&quot;: [
-      &quot;bronze&quot;
-    ]
-  },
-  &quot;sha256&quot;: &quot;7ed946974d9fa29c1ab58cf5619a92d1b4818ab6c8c283edfcb5b87301b9a6cc&quot;
-}</pre></details><details id="metrics:0"><summary>metrics:0</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 553,
-    &quot;age&quot;: 2,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399&quot;
-}</pre></details><details id="metrics:1"><summary>metrics:1</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 580,
-    &quot;age&quot;: 27,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;1980bb2cdbbe6a081ec34e31855055258042590a6ce522ebc3ccadf99bd39de0&quot;
-}</pre></details><details id="metrics:2"><summary>metrics:2</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 600,
-    &quot;age&quot;: 47,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;8e0d2f958427f29a32b9e3f1e0cb75eb51f0e2fe43abf12cc49e2293290c4691&quot;
-}</pre></details><details id="runs:0"><summary>runs:0</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 553,
-    &quot;state&quot;: &quot;ok&quot;,
-    &quot;run&quot;: &quot;dispatch-553&quot;
-  },
-  &quot;sha256&quot;: &quot;241ff7016e02cebecade95b034d6489dc3430c10838ea379e974cf6b99f10631&quot;
-}</pre></details><details id="runs:1"><summary>runs:1</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 580,
-    &quot;state&quot;: &quot;blocked&quot;,
-    &quot;run&quot;: &quot;dispatch-580&quot;
-  },
-  &quot;sha256&quot;: &quot;7b01d39965f64d897bd6729d6ff6e17ae921de8600a47602e25c05c39c76bf34&quot;
-}</pre></details><details id="runs:2"><summary>runs:2</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 600,
-    &quot;state&quot;: &quot;blocked&quot;,
-    &quot;run&quot;: &quot;dispatch-600&quot;
-  },
-  &quot;sha256&quot;: &quot;5631cb1e860e76d310e505681badd08ec6418d29980289fdca36f31c8807068f&quot;
-}</pre></details><details id="runs:3"><summary>runs:3</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;gold&quot;,
-    &quot;minute&quot;: 553,
-    &quot;state&quot;: &quot;ok&quot;,
-    &quot;run&quot;: &quot;gold-553&quot;
-  },
-  &quot;sha256&quot;: &quot;5887354e4a4034ff3ac3c9ccac09d803d12835428ac8e236beea3f13e05d1e0e&quot;
-}</pre></details><details id="runs:4"><summary>runs:4</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;gold&quot;,
-    &quot;minute&quot;: 580,
-    &quot;state&quot;: &quot;blocked&quot;,
-    &quot;run&quot;: &quot;gold-580&quot;
-  },
-  &quot;sha256&quot;: &quot;efcab7ed8089411e5b9bf2865b0a7192a4023198d52c6038275200e56d78cc12&quot;
-}</pre></details><details id="runs:5"><summary>runs:5</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;gold&quot;,
-    &quot;minute&quot;: 600,
-    &quot;state&quot;: &quot;blocked&quot;,
-    &quot;run&quot;: &quot;gold-600&quot;
-  },
-  &quot;sha256&quot;: &quot;c2322c5a3b9711ea9a2dc777e8233d52af8d0d7dedf78d5d02eb23e37eddf0b6&quot;
-}</pre></details><details id="runs:6"><summary>runs:6</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;clean&quot;,
-    &quot;minute&quot;: 553,
-    &quot;state&quot;: &quot;ok&quot;,
-    &quot;run&quot;: &quot;clean-553&quot;
-  },
-  &quot;sha256&quot;: &quot;81bc240cf273cfad3095e9e813c30e7318844634a34e51fcbb2d2c5ff7920776&quot;
-}</pre></details><details id="runs:7"><summary>runs:7</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;clean&quot;,
-    &quot;minute&quot;: 580,
-    &quot;state&quot;: &quot;failed&quot;,
-    &quot;run&quot;: &quot;clean-580&quot;
-  },
-  &quot;sha256&quot;: &quot;27b943c28fa000a49a2029ef35ed9a2769eca35c6a2d0cc342bb4ba38d9c4e60&quot;
-}</pre></details><details id="runs:8"><summary>runs:8</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;clean&quot;,
-    &quot;minute&quot;: 600,
-    &quot;state&quot;: &quot;failed&quot;,
-    &quot;run&quot;: &quot;clean-600&quot;
-  },
-  &quot;sha256&quot;: &quot;6071b47ba5b500b38691f6d85b724f1c65865330c54e94b4e3e196950659213c&quot;
-}</pre></details><details id="runs:9"><summary>runs:9</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;bronze&quot;,
-    &quot;minute&quot;: 553,
-    &quot;state&quot;: &quot;ok&quot;,
-    &quot;run&quot;: &quot;bronze-553&quot;
-  },
-  &quot;sha256&quot;: &quot;298eda138d248a51dd714b42e103ccb9e26840eeb333a907f4a5955f5e159b18&quot;
-}</pre></details><details id="runs:10"><summary>runs:10</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;bronze&quot;,
-    &quot;minute&quot;: 580,
-    &quot;state&quot;: &quot;ok&quot;,
-    &quot;run&quot;: &quot;bronze-580&quot;
-  },
-  &quot;sha256&quot;: &quot;2df6afecdf77cd3c6af0cf624422ba48cd13195d1092604c01f319182b344a08&quot;
-}</pre></details><details id="runs:11"><summary>runs:11</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;bronze&quot;,
-    &quot;minute&quot;: 600,
-    &quot;state&quot;: &quot;ok&quot;,
-    &quot;run&quot;: &quot;bronze-600&quot;
-  },
-  &quot;sha256&quot;: &quot;1411208d9f15b57fdddf05427b38930dae8d093523e9c465c712adda078e26f0&quot;
-}</pre></details><details id="logs:0"><summary>logs:0</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;clean&quot;,
-    &quot;minute&quot;: 580,
-    &quot;run&quot;: &quot;clean-580&quot;,
-    &quot;error&quot;: &quot;missing field&quot;,
-    &quot;required&quot;: &quot;scan_id&quot;,
-    &quot;available&quot;: [
-      &quot;event_id&quot;
-    ]
-  },
-  &quot;sha256&quot;: &quot;3d8ac90846abef5e25d6cc2122157a05d52d39e2712337db42acd0e98fd332a8&quot;
-}</pre></details><details id="changes:1"><summary>changes:1</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;bronze&quot;,
-    &quot;minute&quot;: 570,
-    &quot;key&quot;: &quot;fields&quot;,
-    &quot;before&quot;: [
-      &quot;scan_id&quot;
-    ],
-    &quot;after&quot;: [
-      &quot;event_id&quot;
-    ]
-  },
-  &quot;sha256&quot;: &quot;08c357abf62da5d6e7cad83e9abcfd8b2e53b1c4a83aeef592577a4a815c1fd5&quot;
-}</pre></details><details id="changes:0"><summary>changes:0</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;dispatch&quot;,
-    &quot;minute&quot;: 590,
-    &quot;key&quot;: &quot;theme&quot;,
-    &quot;before&quot;: &quot;dark&quot;,
-    &quot;after&quot;: &quot;light&quot;
-  },
-  &quot;sha256&quot;: &quot;6850e3dfc3e098e11aad494860dc36d1e577c337c38d7cd6df51e8a5eed390c5&quot;
-}</pre></details><details id="metrics:6"><summary>metrics:6</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;clean&quot;,
-    &quot;minute&quot;: 553,
-    &quot;age&quot;: 2,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;1319a2831c903acaa4ccaa056d161a5211fe2671ece826f857186bbea9c25f72&quot;
-}</pre></details><details id="metrics:7"><summary>metrics:7</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;clean&quot;,
-    &quot;minute&quot;: 580,
-    &quot;age&quot;: 27,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;40ed5d6de70ea660e0749a78e1e4a8bfce5b2dff253450a4ec0321f62b15f200&quot;
-}</pre></details><details id="metrics:8"><summary>metrics:8</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;clean&quot;,
-    &quot;minute&quot;: 600,
-    &quot;age&quot;: 47,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;86c71104ac7c52e0954b7d7ac1f1737fef7262ca3fd2fdd934cd58b4c6fc9aff&quot;
-}</pre></details><details id="metrics:3"><summary>metrics:3</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;gold&quot;,
-    &quot;minute&quot;: 553,
-    &quot;age&quot;: 2,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;f570ec3d544890b70507c9e4ba292f6f5e33547658736111afb413aa255d658e&quot;
-}</pre></details><details id="metrics:4"><summary>metrics:4</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;gold&quot;,
-    &quot;minute&quot;: 580,
-    &quot;age&quot;: 27,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;12458b2008a309ac36b89171082c49d504ff358bc55c67e528020ce8ba836992&quot;
-}</pre></details><details id="metrics:5"><summary>metrics:5</summary><pre>{
-  &quot;record&quot;: {
-    &quot;entity&quot;: &quot;gold&quot;,
-    &quot;minute&quot;: 600,
-    &quot;age&quot;: 47,
-    &quot;limit&quot;: 15
-  },
-  &quot;sha256&quot;: &quot;6e9b5cbdf6f3c2f5ade5175db107e66bd4199b53f0490d9952857b0edcdd694b&quot;
-}</pre></details></main>
-<script>const fingerprint="b7ea253ef111e4cced55f286e2c2dc85dfcab6a9284185050a06f903c224208d";
-function reveal(){let el=document.getElementById(location.hash.slice(1));if(el){el.open=true;el.scrollIntoView()}}
-window.onhashchange=reveal;reveal()
-for(let btn of document.querySelectorAll('button'))btn.onclick=()=>{
-let decision=btn.textContent,receipt={fingerprint,decision,comment:document.querySelector('input').value,time:new Date().toISOString(),executed:false};
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt)],{type:'application/json'}));a.download='review-'+fingerprint.slice(0,10)+'.json';a.click();document.querySelector('output').textContent=decision+' recorded locally. No changes applied.'}
-</script>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#17253b;font:14px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#152338;--muted:#576982;--line:#dee5ed;--blue:#244fd4;--red:#bb4329;--teal:#007761}
+header,nav,.row,.brand,.tools,.flow,.tags{display:flex;align-items:center;gap:12px}header{background:#101e33;color:white;height:66px;justify-content:space-between;padding:0 28px}.brand{font-size:22px;letter-spacing:-1px;font-weight:750}.brand svg{width:31px}.brand span{font-size:13px;font-weight:450;color:#bdc9da;letter-spacing:0;border-left:1px solid #425065;padding-left:20px;margin-left:8px}.tools{font-size:12px;color:#bfd0e8}.tools i,.dot{display:inline-block;height:8px;width:8px;border-radius:50%;background:#45d4b1}
+button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer}button,.btn,input,select,textarea{border:1px solid #d6dfeb;border-radius:8px;background:white;padding:9px 14px;text-decoration:none;font-weight:550}button:hover,.btn:hover{background:#eaf0ff;color:var(--blue)}button:disabled{opacity:.45;cursor:default}.primary,.primary:hover{background:var(--blue);border-color:var(--blue);color:white}.tools button{background:#223550;border-color:#475771;color:white}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:calc(100vh - 66px)}aside{background:white;border-right:1px solid var(--line);padding:25px 15px}aside input{width:100%;font-weight:400;margin:12px 0 16px;background:#f8fafc}.case{display:block;color:inherit;text-decoration:none;border-radius:10px;padding:12px;margin:2px 0;border:1px solid transparent}.case:hover{background:#f2f6fb}.case.on{background:#edf3ff;border-color:#c7d8ff;color:#1f49bd}.case small{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.case b{font-size:14px;font-weight:600}.dot{background:#e46343;margin-right:6px}.dot.recovered,.dot.false{background:#099072}.dot.unknown{background:#8492a8}
+main{width:100%;max-width:1250px;margin:0 auto;padding:30px clamp(18px,3vw,54px) 70px;min-width:0}.row{justify-content:space-between;flex-wrap:wrap}small,.muted{color:var(--muted)}small{font-size:12px}.label{font:650 11px/1.4 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.5vw,38px);letter-spacing:-1.3px;line-height:1.18;margin:13px 0 9px}h2{font-size:18px;letter-spacing:-.45px}h3{font-size:15px}.tags{flex-wrap:wrap;gap:7px}.pill{display:inline-block;border-radius:20px;background:#e9eef6;font-size:12px;font-weight:600;padding:4px 10px;color:#43536c}.red{background:#fff0e8;color:#ad3e1f}.green{background:#dcf6ee;color:#006958}nav{gap:24px;margin:20px 0;border-bottom:1px solid #ccd6e2;overflow:auto}nav button{background:none;border:0;color:var(--muted);border-radius:0;white-space:nowrap;padding:12px 0;border-bottom:3px solid transparent}nav button.on{color:var(--blue);border-color:var(--blue)}section{background:white;border:1px solid var(--line);border-radius:14px;padding:21px 23px;margin-bottom:16px;box-shadow:0 2px 3px #11244904;min-width:0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.large{font-size:34px;letter-spacing:-1.5px;font-weight:650;margin:5px 0}.large span{font-size:15px;letter-spacing:0;color:var(--muted)}.chart{width:100%;height:135px;display:block;margin-top:8px}.chart text{font:12px system-ui;fill:#61718a}.diagnosis{background:linear-gradient(115deg,#fff,#f4f8ff);border-color:#c9d9f2}.diagnosis h2{font-size:22px;line-height:1.3;margin:10px 0}.diagnosis p{color:#4d617b;margin:8px 0}.ref{font:12px ui-monospace,monospace;padding:5px 8px;background:#f1f5fc;color:#2449ac;border:1px solid #dbe4f9;margin:4px 4px 0 0;border-radius:5px}.flow{gap:10px;margin-top:18px;flex-wrap:wrap}.stage{flex:1;min-width:110px;padding:13px;background:#f6f8fc;border:1px solid #e1e7f0;text-align:left}.stage.failed{background:#fff4ee;color:#ae3921;border-color:#fac9ba}.stage small{display:block;margin-top:4px}.line{padding:13px 0;border-bottom:1px solid #e6ecf3}.line:last-child{border:0}.line p{margin:4px 0}.warning{background:#fff6e5;border-radius:7px;color:#884408;padding:10px 14px;margin:10px 0}.timeline{display:grid;grid-template-columns:60px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.timeline time{font:13px monospace;padding-top:6px}.timeline b{display:block}dialog{border:none;border-radius:16px;width:min(610px,94vw);padding:26px;color:var(--ink)}dialog::backdrop{background:#0a183b80}pre{font:13px/1.7 monospace;padding:18px;background:#102036;color:#c7f2ea;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{width:100%;margin:14px 0}#mobile{display:none}#panel{min-width:0}output{display:block;color:var(--teal);padding-top:14px}.bar{height:5px;border-radius:5px;background:#ef8561;margin:8px 0}.case[hidden]{display:none}
+@media(max-width:1050px){.shell{grid-template-columns:210px minmax(0,1fr)}.grid{grid-template-columns:1fr}nav{gap:15px}}
+@media(max-width:800px){.shell{display:block}aside,.brand span,.tools span,.tools i{display:none}header{padding:0 16px}#mobile{display:block;width:100%;margin-bottom:16px}main{padding:16px}section{padding:16px}.grid{gap:0}.tools{gap:5px}.brand{font-size:19px}.flow{flex-direction:column;align-items:stretch}.arrow{display:none}.tags{gap:4px}nav{margin:12px 0;gap:10px;flex-wrap:wrap;font-size:13px;justify-content:space-between}nav button{padding:8px 0}}
+@media print{aside,header,nav,#mobile,.tools{display:none}.shell{display:block}section{break-inside:avoid}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#69e3c4" stroke-width="3.6" stroke-linecap="round"><path d="M4 8h14l9 8-9 8H4M5 16h11"/></svg>Traceback<span>Incident workspace</span></div><div class="tools"><i></i><span>Read-only snapshot</span><button id="export">Export JSON ↓</button></div></header>
+<div class="shell"><aside><div class="row"><h2>Investigations</h2><span id="count" class="pill"></span></div><input id="search" placeholder="Find a case…" aria-label="Find a case"><div id="cases"></div></aside>
+<main><select id="mobile" aria-label="Change case"></select><div id="summary"></div><nav id="nav"></nav><div id="panel"></div></main></div>
+<dialog id="drawer"><div class="row"><h2 id="drawerTitle"></h2><button id="close">Close ×</button></div><pre id="record"></pre></dialog>
+<script>
+const {r,cases,name,fingerprint}={"r": {"confidence_basis": "Direct run evidence and a matching change within the failure window.", "coverage": {"clean": 3, "dispatch": 3, "gold": 3}, "id": "9dc46147cbfc", "chain": [{"entity": "clean", "state": "failed", "ref": "runs:7"}, {"entity": "gold", "state": "blocked", "ref": "runs:4"}, {"entity": "dispatch", "state": "blocked", "ref": "runs:1"}], "signal": {"entity": "dispatch", "minute": 600, "value": 47, "limit": 15}, "status": "active", "severity": "high", "diagnosis": {"component": "clean", "domain": "contract", "cause": "Required field scan_id absent from input after a field list change", "refs": ["runs:7", "logs:0", "changes:1"]}, "confidence": "high", "gaps": [], "flags": [], "impact": {"clean": ["metrics:7", "metrics:8"], "dispatch": ["metrics:1", "metrics:2"], "gold": ["metrics:4", "metrics:5"]}, "dependencies": {"dispatch": ["gold"], "gold": ["clean"], "clean": ["bronze"], "bronze": ["vendor"], "vendor": [], "audit": ["bronze"]}, "hypotheses": [{"test": "bronze failed", "result": "healthy at sampled run", "refs": ["runs:10"]}, {"test": "Change at bronze", "result": "candidate", "refs": ["changes:1", "runs:7"]}, {"test": "Change at dispatch", "result": "superseded or outside causal window or scope", "refs": ["changes:0", "runs:7"]}, {"test": "Contract violation", "result": "supported", "refs": ["runs:7", "logs:0", "changes:1"]}, {"test": "Quota exhaustion", "result": "unconfirmed", "refs": ["logs:0"]}, {"test": "Permission denial", "result": "unconfirmed", "refs": ["logs:0"]}, {"test": "Configuration drift", "result": "unconfirmed", "refs": ["logs:0"]}], "timeline": [{"minute": 553, "ref": "metrics:0"}, {"minute": 553, "ref": "runs:0"}, {"minute": 553, "ref": "runs:3"}, {"minute": 553, "ref": "runs:6"}, {"minute": 553, "ref": "runs:9"}, {"minute": 553, "ref": "metrics:6"}, {"minute": 553, "ref": "metrics:3"}, {"minute": 570, "ref": "changes:1"}, {"minute": 580, "ref": "metrics:1"}, {"minute": 580, "ref": "runs:1"}, {"minute": 580, "ref": "runs:4"}, {"minute": 580, "ref": "runs:7"}, {"minute": 580, "ref": "runs:10"}, {"minute": 580, "ref": "logs:0"}, {"minute": 580, "ref": "metrics:7"}, {"minute": 580, "ref": "metrics:4"}, {"minute": 590, "ref": "changes:0"}, {"minute": 600, "ref": "alert:0"}, {"minute": 600, "ref": "metrics:2"}, {"minute": 600, "ref": "runs:2"}, {"minute": 600, "ref": "runs:5"}, {"minute": 600, "ref": "runs:8"}, {"minute": 600, "ref": "runs:11"}, {"minute": 600, "ref": "metrics:8"}, {"minute": 600, "ref": "metrics:5"}], "trace": [{"tool": "alert", "filters": {}, "why": "Read the initial signal", "refs": ["alert:0"]}, {"tool": "graph", "filters": {}, "why": "Identify producers and exposed consumers", "refs": ["graph:0"]}, {"tool": "metrics", "filters": {"entity": "dispatch"}, "why": "Check observed SLA history", "refs": ["metrics:0", "metrics:1", "metrics:2"]}, {"tool": "runs", "filters": {"entity": "dispatch"}, "why": "Compare producer state at first observed breach", "refs": ["runs:0", "runs:1", "runs:2"]}, {"tool": "runs", "filters": {"entity": "gold"}, "why": "Compare producer state at first observed breach", "refs": ["runs:3", "runs:4", "runs:5"]}, {"tool": "runs", "filters": {"entity": "clean"}, "why": "Compare producer state at first observed breach", "refs": ["runs:6", "runs:7", "runs:8"]}, {"tool": "runs", "filters": {"entity": "bronze"}, "why": "Compare producer state at first observed breach", "refs": ["runs:9", "runs:10", "runs:11"]}, {"tool": "logs", "filters": {"entity": "clean", "run": "clean-580"}, "why": "Test failure mechanism against the exact run", "refs": ["logs:0"]}, {"planner": "Qwen3", "observed": {"failed": true, "healthy_baseline": true, "log_fields": ["available", "required"], "upstream_count": 1}, "choices": ["check local policy or configuration", "check upstream contract"], "selected": 1}, {"tool": "changes", "filters": {"entity": "bronze"}, "why": "check upstream contract", "refs": ["changes:1"]}, {"tool": "changes", "filters": {"entity": "dispatch"}, "why": "Check for misleading downstream deployments", "refs": ["changes:0"]}, {"tool": "metrics", "filters": {"entity": "clean"}, "why": "Verify downstream SLA impact", "refs": ["metrics:6", "metrics:7", "metrics:8"]}, {"tool": "metrics", "filters": {"entity": "gold"}, "why": "Verify downstream SLA impact", "refs": ["metrics:3", "metrics:4", "metrics:5"]}], "evidence": {"alert:0": {"record": {"entity": "dispatch", "minute": 600, "value": 47, "limit": 15}, "sha256": "59b35f44e03a794abd767a74d4550bdb6799b3473a688991e7aad4a86298963c"}, "graph:0": {"record": {"dispatch": ["gold"], "gold": ["clean"], "clean": ["bronze"], "bronze": ["vendor"], "vendor": [], "audit": ["bronze"]}, "sha256": "7ed946974d9fa29c1ab58cf5619a92d1b4818ab6c8c283edfcb5b87301b9a6cc"}, "metrics:0": {"record": {"entity": "dispatch", "minute": 553, "age": 2, "limit": 15}, "sha256": "1c73c8804105641f160ba5c82164fd3e2f0f3a0b6efd9c471179f5d9a6aa2399"}, "metrics:1": {"record": {"entity": "dispatch", "minute": 580, "age": 27, "limit": 15}, "sha256": "1980bb2cdbbe6a081ec34e31855055258042590a6ce522ebc3ccadf99bd39de0"}, "metrics:2": {"record": {"entity": "dispatch", "minute": 600, "age": 47, "limit": 15}, "sha256": "8e0d2f958427f29a32b9e3f1e0cb75eb51f0e2fe43abf12cc49e2293290c4691"}, "runs:0": {"record": {"entity": "dispatch", "minute": 553, "state": "ok", "run": "dispatch-553"}, "sha256": "241ff7016e02cebecade95b034d6489dc3430c10838ea379e974cf6b99f10631"}, "runs:1": {"record": {"entity": "dispatch", "minute": 580, "state": "blocked", "run": "dispatch-580"}, "sha256": "7b01d39965f64d897bd6729d6ff6e17ae921de8600a47602e25c05c39c76bf34"}, "runs:2": {"record": {"entity": "dispatch", "minute": 600, "state": "blocked", "run": "dispatch-600"}, "sha256": "5631cb1e860e76d310e505681badd08ec6418d29980289fdca36f31c8807068f"}, "runs:3": {"record": {"entity": "gold", "minute": 553, "state": "ok", "run": "gold-553"}, "sha256": "5887354e4a4034ff3ac3c9ccac09d803d12835428ac8e236beea3f13e05d1e0e"}, "runs:4": {"record": {"entity": "gold", "minute": 580, "state": "blocked", "run": "gold-580"}, "sha256": "efcab7ed8089411e5b9bf2865b0a7192a4023198d52c6038275200e56d78cc12"}, "runs:5": {"record": {"entity": "gold", "minute": 600, "state": "blocked", "run": "gold-600"}, "sha256": "c2322c5a3b9711ea9a2dc777e8233d52af8d0d7dedf78d5d02eb23e37eddf0b6"}, "runs:6": {"record": {"entity": "clean", "minute": 553, "state": "ok", "run": "clean-553"}, "sha256": "81bc240cf273cfad3095e9e813c30e7318844634a34e51fcbb2d2c5ff7920776"}, "runs:7": {"record": {"entity": "clean", "minute": 580, "state": "failed", "run": "clean-580"}, "sha256": "27b943c28fa000a49a2029ef35ed9a2769eca35c6a2d0cc342bb4ba38d9c4e60"}, "runs:8": {"record": {"entity": "clean", "minute": 600, "state": "failed", "run": "clean-600"}, "sha256": "6071b47ba5b500b38691f6d85b724f1c65865330c54e94b4e3e196950659213c"}, "runs:9": {"record": {"entity": "bronze", "minute": 553, "state": "ok", "run": "bronze-553"}, "sha256": "298eda138d248a51dd714b42e103ccb9e26840eeb333a907f4a5955f5e159b18"}, "runs:10": {"record": {"entity": "bronze", "minute": 580, "state": "ok", "run": "bronze-580"}, "sha256": "2df6afecdf77cd3c6af0cf624422ba48cd13195d1092604c01f319182b344a08"}, "runs:11": {"record": {"entity": "bronze", "minute": 600, "state": "ok", "run": "bronze-600"}, "sha256": "1411208d9f15b57fdddf05427b38930dae8d093523e9c465c712adda078e26f0"}, "logs:0": {"record": {"entity": "clean", "minute": 580, "run": "clean-580", "error": "missing field", "required": "scan_id", "available": ["event_id"]}, "sha256": "3d8ac90846abef5e25d6cc2122157a05d52d39e2712337db42acd0e98fd332a8"}, "changes:1": {"record": {"entity": "bronze", "minute": 570, "key": "fields", "before": ["scan_id"], "after": ["event_id"]}, "sha256": "08c357abf62da5d6e7cad83e9abcfd8b2e53b1c4a83aeef592577a4a815c1fd5"}, "changes:0": {"record": {"entity": "dispatch", "minute": 590, "key": "theme", "before": "dark", "after": "light"}, "sha256": "6850e3dfc3e098e11aad494860dc36d1e577c337c38d7cd6df51e8a5eed390c5"}, "metrics:6": {"record": {"entity": "clean", "minute": 553, "age": 2, "limit": 15}, "sha256": "1319a2831c903acaa4ccaa056d161a5211fe2671ece826f857186bbea9c25f72"}, "metrics:7": {"record": {"entity": "clean", "minute": 580, "age": 27, "limit": 15}, "sha256": "40ed5d6de70ea660e0749a78e1e4a8bfce5b2dff253450a4ec0321f62b15f200"}, "metrics:8": {"record": {"entity": "clean", "minute": 600, "age": 47, "limit": 15}, "sha256": "86c71104ac7c52e0954b7d7ac1f1737fef7262ca3fd2fdd934cd58b4c6fc9aff"}, "metrics:3": {"record": {"entity": "gold", "minute": 553, "age": 2, "limit": 15}, "sha256": "f570ec3d544890b70507c9e4ba292f6f5e33547658736111afb413aa255d658e"}, "metrics:4": {"record": {"entity": "gold", "minute": 580, "age": 27, "limit": 15}, "sha256": "12458b2008a309ac36b89171082c49d504ff358bc55c67e528020ce8ba836992"}, "metrics:5": {"record": {"entity": "gold", "minute": 600, "age": 47, "limit": 15}, "sha256": "6e9b5cbdf6f3c2f5ade5175db107e66bd4199b53f0490d9952857b0edcdd694b"}}, "usage": {"model": "qwen3:8b", "calls": 1, "input_tokens": 122, "output_tokens": 7, "tools": 12, "seconds": 0.37256, "peak_rss": 30310400}, "approval": {"state": "pending", "executed": false, "recommendation": {"target": "clean", "change": "Restore compatibility for scan_id at the input adapter after confirming field semantics.", "risk": "Incorrect mapping may misroute scans.", "validate": "Compare both schemas, unique IDs, row counts and freshness against SLA.", "rollback": "Revert adapter version and reconcile duplicate scans before replay."}, "justification": ["runs:7", "logs:0", "changes:1"], "affected": ["clean", "dispatch", "gold"]}}, "name": "107", "cases": [{"name": "101", "title": "Contract \u00b7 normalize", "status": "active"}, {"name": "102", "title": "Dependency \u00b7 carrier", "status": "active"}, {"name": "103", "title": "Active \u00b7 dispatch", "status": "active"}, {"name": "104", "title": "False Alarm \u00b7 dispatch", "status": "false alarm"}, {"name": "105", "title": "Access \u00b7 carrier", "status": "active"}, {"name": "106", "title": "Dependency \u00b7 carrier", "status": "active"}, {"name": "107", "title": "Contract \u00b7 clean", "status": "active"}, {"name": "108", "title": "Active \u00b7 dispatch", "status": "active"}, {"name": "109", "title": "Recovered \u00b7 dispatch", "status": "recovered"}, {"name": "110", "title": "Contract \u00b7 normalize", "status": "active"}], "fingerprint": "1de047acf5e672c775347e81fdbfe73a1c34343304244d4f9a4c3fef80ed50f6"};
+const $=id=>document.getElementById(id), E=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const d=r.diagnosis,a=r.approval,s=r.signal,u=r.usage,ev=r.evidence;
+const time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const badge=(v,c='')=>'<span class="pill '+c+'">'+E(v)+'</span>';
+const refs=ids=>ids.map(i=>'<button class="ref" data-ref="'+E(i)+'">'+E(i)+'</button>').join('');
+const line=(title,text,ids=[])=>'<div class="line"><b>'+E(title)+'</b><p class="muted">'+E(text)+'</p>'+refs(ids)+'</div>';
+const entries=Object.entries(ev),samples=entries.filter(([k,v])=>k.startsWith('metrics:')&&v.record.entity===s.entity).map(([k,v])=>v.record).sort((x,y)=>x.minute-y.minute);
+const affected=a.affected.length;
+$('count').textContent=cases.length;
+for(const c of cases){
+ $('cases').innerHTML+='<a href="'+E(c.name)+'.html" class="case '+(name===c.name?'on':'')+'"><small><span><i class="dot '+E(c.status)+'"></i>INC-'+E(c.name)+'</span>'+E(c.status)+'</small><b>'+E(c.title)+'</b></a>';
+ $('mobile').add(new Option('INC-'+c.name+' · '+c.title,c.name,false,c.name===name))
+}
+$('mobile').onchange=e=>location.href=e.target.value+'.html';
+$('search').oninput=e=>document.querySelectorAll('.case').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+$('summary').innerHTML=`<div class="row"><div class="label">Incident / INC-${E(name)} &nbsp; · &nbsp; ${time(s.minute)} UTC</div><div class="tags">${badge(r.status,r.status==='active'?'red':r.status==='unknown'?'':'green')}${badge(r.severity+' severity')}</div></div><h1>${E(s.entity)} · Data freshness</h1><p class="muted">Reported lag of ${s.value} minutes against a ${s.limit}-minute service target. ${refs(['alert:0'])}</p>`;
+function plot(){
+ if(!samples.length)return '<p>Watermarks unavailable</p>';
+ const peak=samples.reduce((a,b)=>Math.max(a,b.age),Math.max(1,s.limit)),first=samples[0].minute,last=samples.at(-1).minute;
+ const x=m=>26+342*(m-first)/(last-first||1),y=v=>102-86*v/peak;
+ const pts=samples.map(m=>x(m.minute)+','+y(m.age)).join(' ');
+ return `<svg class="chart" viewBox="0 0 400 136" role="img" aria-label="Observed lag in minutes"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#446df2" stop-opacity=".24"/><stop offset="1" stop-color="#446df2" stop-opacity=".01"/></linearGradient></defs><polygon fill="url(#fill)" points="26,102 ${pts} ${x(last)},102"/><path d="M26 ${y(s.limit)}H375" stroke="#c54e38" stroke-dasharray="5 4"/><text x="27" y="${y(s.limit)-6}">SLA ${s.limit}m</text><polyline fill="none" stroke="#345ee3" stroke-width="3" points="${pts}"/>${samples.filter((m,i)=>i===0||i===samples.length-1||samples.length<=4).map(m=>`<circle cx="${x(m.minute)}" cy="${y(m.age)}" r="5" fill="#345ee3" stroke="white" stroke-width="2"><title>${m.age} minutes</title></circle><text x="${x(m.minute)}" y="127" text-anchor="middle">${time(m.minute)}</text>`).join('')}</svg>`
+}
+function overview(){
+const title=d?.cause||({'false alarm':'Observed lag stayed within target',unknown:'Signal cannot be verified',recovered:'Freshness has recovered'}[r.status]||'Root cause unresolved');
+return `<div class="grid"><section class="diagnosis"><div class="row"><div class="label">Root cause</div>${badge(r.confidence+' confidence',r.confidence==='high'?'green':'')}</div><h2>${E(title)}</h2><p>${E(r.confidence_basis)}</p>${refs(d?.refs||[])}${[...r.gaps,...r.flags].map(g=>'<div class="warning">'+E(g)+'</div>').join('')}</section>
+<section><div class="row"><div class="label">Observed lag</div><small>Minutes · UTC</small></div><div class="large">${r.status==='unknown'?'—':samples.at(-1)?.age??'—'} <span>min</span></div>${r.status==='unknown'?'Resolve conflicting or missing samples before plotting.':plot()}</section></div>
+<section><div class="row"><h2>Failure path</h2><button data-tab="Evidence">Inspect records ↗</button></div><div class="flow">${r.chain.map(n=>'<button class="stage '+E(n.state)+'" data-ref="'+E(n.ref)+'">'+E(n.entity)+'<small>'+E(n.state)+' · '+time(ev[n.ref].record.minute)+'</small></button>').join('<span class="arrow">→</span>')||'No verified causal path.'}</div></section>
+<div class="grid"><section><div class="row"><h2>Service impact</h2>${badge(affected+' breached')}</div>${Object.entries(r.impact).map(([n,v])=>line(n,v.length?v.length+' samples over SLA':r.coverage[n]?'No observed breach':'No telemetry',v)).join('')}</section>
+<section><div class="row"><h2>Decision</h2>${badge(a.state)}</div><p class="line">${E(a.recommendation?.change||'No corrective action is available for this investigation.')}</p><p class="line">${u.tools} read queries · ${u.calls} model calls · ${u.seconds.toFixed(3)} s</p><button class="primary" data-tab="Review">Open review →</button></section></div>`
+}
+function investigation(){return '<section><h2>Alternative explanations</h2>'+r.hypotheses.map(h=>line(h.test,h.result,h.refs)).join('')+'</section><section><h2>Investigation trace</h2>'+r.trace.map((t,i)=>line((i+1)+'  /  '+(t.tool||t.planner),t.why?t.why+' · '+Object.values(t.filters).join(' / '):'Selected '+t.choices[t.selected],t.refs)).join('')+'</section><section><h2>Resource usage</h2><pre>'+E(JSON.stringify(u,null,2))+'</pre></section>'}
+function timeline(){return '<section><h2>Event timeline · UTC</h2>'+r.timeline.map(t=>{const m=ev[t.ref].record;return '<div class="timeline"><time>'+time(t.minute)+'</time><div><b>'+E(m.entity)+' · '+E(m.state||m.error||m.key||(m.age!=null?m.age+' min lag':'Alert'))+'</b>'+refs([t.ref])+'</div></div>'}).join('')+'</section>'}
+function evidence(){return '<section><div class="row"><h2>'+entries.length+' retrieved records</h2><input id="filter" placeholder="Search records…" aria-label="Search records"></div>'+entries.map(([id,v])=>line(id,JSON.stringify(v.record),[id])).join('')+'</section>'}
+function review(){return '<section><div class="row"><h2>Human approval</h2>'+badge(a.state)+'</div>'+Object.entries(a.recommendation||{}).map(([k,v])=>line(k.toUpperCase(),v)).join('')+refs(a.justification)+line('No changes applied','Your decision downloads a local receipt. No system changes can be executed.')+'<textarea id="comment" placeholder="Review notes" aria-label="Review notes"></textarea><div class="tags"><button class="primary" data-action="Approve" '+(!a.recommendation?'disabled':'')+'>Approve</button><button data-action="Reject">Reject</button><button data-action="Return">Return</button></div><output id="receipt"></output></section>'}
+const pages={Overview:overview,Investigation:investigation,Timeline:timeline,Evidence:evidence,Review:review};
+function show(tab){$('nav').innerHTML=Object.keys(pages).map(k=>'<button class="'+(k===tab?'on':'')+'" data-tab="'+k+'">'+k+'</button>').join('');$('panel').innerHTML=pages[tab]();if($('filter'))$('filter').oninput=e=>document.querySelectorAll('#panel .line').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(e.target.value.toLowerCase()));window.scrollTo(0,0)}
+function download(data,file){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download=file;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+$('export').onclick=()=>download(r,'incident-'+name+'.json');
+$('close').onclick=()=>$('drawer').close();
+document.onclick=e=>{let b=e.target.closest('button');if(!b)return;
+const {ref,tab,action}=b.dataset;
+if(tab)show(tab);
+if(ref){$('drawerTitle').textContent=ref;$('record').textContent=JSON.stringify(ev[ref],null,2);$('drawer').showModal()}
+if(action){download({fingerprint,decision:action,comment:$('comment').value,time:new Date().toISOString(),executed:false},'review-'+name+'.json');$('receipt').textContent=action+' receipt generated. No changes applied.'}}
+show('Overview')
+</script></html>
